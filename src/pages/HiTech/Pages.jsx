@@ -337,13 +337,13 @@ export function HiTechPurchase() {
   const navigate = useNavigate();
   const [product, setProduct] = useState('');
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     navigate('/hitech/buynow/confirmPurchase', { state: { product } });
   };
 
+  // Personal details are locked so nobody types real ones into a joke form
   return (
     <div className="container py-5 text-center" style={{ minHeight: '80vh', maxWidth: '600px', marginTop: '100px' }}>
       <h1 className="fw-bold mb-2 text-white">mylad-gurgland.net Product purchase website</h1>
@@ -363,37 +363,37 @@ export function HiTechPurchase() {
         </div>
         <div className="mb-3">
           <label className="form-label text-white fw-bold">Email:*</label>
-          <input type="email" className="form-control bg-black text-white border-secondary" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="email" className="form-control" disabled placeholder="not needed" />
         </div>
         <div className="mb-3">
           <label className="form-label text-white fw-bold">phone:*</label>
-          <input type="text" className="form-control bg-black text-white border-secondary" required />
+          <input type="text" className="form-control" disabled placeholder="not needed" />
         </div>
         <div className="mb-3">
           <label className="form-label text-white">fAx:[optional]:</label>
-          <input type="text" className="form-control bg-black text-white border-secondary" />
+          <input type="text" className="form-control" disabled placeholder="not needed" />
         </div>
         <div className="mb-3">
           <label className="form-label text-white fw-bold">credit card no xxxx xxxx xxxx xxxx:*</label>
-          <input type="text" className="form-control bg-black text-white border-secondary" required />
+          <input type="text" className="form-control" disabled placeholder="not needed" />
         </div>
         <div className="row">
           <div className="col-6 mb-3">
             <label className="form-label text-white fw-bold">expiry date xx/yy:*</label>
-            <input type="text" className="form-control bg-black text-white border-secondary" placeholder="MM/YY" required />
+            <input type="text" className="form-control" disabled placeholder="not needed" />
           </div>
           <div className="col-6 mb-3">
             <label className="form-label text-white fw-bold">security no xxx:*</label>
-            <input type="text" className="form-control bg-black text-white border-secondary" required />
+            <input type="text" className="form-control" disabled placeholder="not needed" />
           </div>
         </div>
         <div className="mb-3">
           <label className="form-label text-white fw-bold">date of birth*</label>
-          <input type="text" className="form-control bg-black text-white border-secondary" required />
+          <input type="text" className="form-control" disabled placeholder="not needed" />
         </div>
         <div className="mb-4">
           <label className="form-label text-white fw-bold">ADDRESS*:</label>
-          <textarea className="form-control bg-black text-white border-secondary" rows="3" required></textarea>
+          <textarea className="form-control" rows="3" disabled placeholder="not needed"></textarea>
         </div>
 
         <button type="submit" className="btn btn-card w-100 py-2 rounded-pill font-semibold">CONFIRM</button>

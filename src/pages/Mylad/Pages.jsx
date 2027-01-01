@@ -241,6 +241,7 @@ export function MyladPurchase() {
     navigate('/mylad/confirm', { state: { product, name } });
   };
 
+  // Personal details are locked so nobody types real ones into a joke form
   return (
     <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Century Gothic' }}>
       <h1>mylad-gurgland.net Product purchase websagesite</h1>
@@ -252,15 +253,15 @@ export function MyladPurchase() {
       <form onSubmit={handleSubmit} style={{ display: 'inline-block', textAlign: 'left', border: '1px solid #ccc', padding: '20px', borderRadius: '4px' }}>
         PLEASE TYPE NAME OF PRODUCT YOU BUY ---&gt;:* <input type="text" value={product} onChange={(e) => setProduct(e.target.value)} required /><br /><br />
         NAME: in FUL* <input type="text" value={name} onChange={(e) => setName(e.target.value)} required /><br /><br />
-        Email:* <input type="text" required /><br /><br />
-        phone:* <input type="text" required /><br /><br />
-        fAx:[optionla]: <input type="text" /><br /><br />
-        credit card no xxxx xxxx xxxx xxxx:* <input type="text" required /><br /><br />
-        expreiey date xx/yy:* <input type="text" required /><br /><br />
-        security no xxx:* <input type="text" required /><br /><br />
-        date of birtfh *<input type="text" required /><br /><br />
+        Email:* <input type="text" disabled placeholder="not needed" /><br /><br />
+        phone:* <input type="text" disabled placeholder="not needed" /><br /><br />
+        fAx:[optionla]: <input type="text" disabled placeholder="not needed" /><br /><br />
+        credit card no xxxx xxxx xxxx xxxx:* <input type="text" disabled placeholder="not needed" /><br /><br />
+        expreiey date xx/yy:* <input type="text" disabled placeholder="not needed" /><br /><br />
+        security no xxx:* <input type="text" disabled placeholder="not needed" /><br /><br />
+        date of birtfh *<input type="text" disabled placeholder="not needed" /><br /><br />
         ADDRESS*:<br />
-        <textarea required style={{ width: '100%' }}></textarea><br /><br />
+        <textarea disabled placeholder="not needed" style={{ width: '100%' }}></textarea><br /><br />
         <button type="submit">CONFIRM</button>
       </form>
       

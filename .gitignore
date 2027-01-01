@@ -1,0 +1,9 @@
+# Installed packages (npm install puts these back)
+node_modules
+
+# The built site (npm run build makes this)
+dist
+
+# Mac and Vite leftovers
+.DS_Store
+.vite
