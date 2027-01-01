@@ -7,3 +7,6 @@ dist
 # Mac and Vite leftovers
 .DS_Store
 .vite
+
+# The HiAccount (Firebase) keys
+.env

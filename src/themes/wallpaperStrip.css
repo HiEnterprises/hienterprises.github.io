@@ -1,0 +1,86 @@
+.hm-strip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+}
+
+.hm-strip-top > div {
+    display: flex;
+    gap: var(--gap);
+}
+
+.hm-strip-top button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--secondaryContainer) 70%, transparent);
+    color: inherit;
+    cursor: pointer;
+}
+
+.hm-strip-top button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.hm-strip {
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.hm-strip button {
+    position: relative;
+    flex: 0 0 200px;
+    height: 150px;
+    padding: 0;
+    border: 0;
+    background: var(--secondaryContainer);
+    cursor: pointer;
+    scroll-snap-align: start;
+}
+
+.hm-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hm-strip span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 7px 10px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffffff;
+    font-size: var(--text-body);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: left;
+}
+
+.hm-strip button[aria-pressed="true"] {
+    outline: 4px solid var(--primary);
+    outline-offset: -4px;
+}
+
+.hm-strip button[aria-pressed="true"] img {
+    padding: 4px 4px 0;
+}
+
+.hm-strip button[aria-pressed="true"] span {
+    background: var(--primary);
+    color: var(--onPrimary);
+    font-weight: 600;
+}
+
+.hm-strip button:focus-visible {
+    outline: 3px solid var(--onBackground);
+    outline-offset: -3px;
+}

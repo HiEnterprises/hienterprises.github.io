@@ -1,205 +1,177 @@
-import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+// Every page address on the site. Addresses start with #/, such as /#/brands
+import { HashRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
+import { AuthProvider } from "./account/AuthContext";
+import { ThemeProvider } from "./themes/ThemeContext";
+import Site from "./shared/Site";
+import NotFound from "./shared/NotFound";
+import Login from "./account/Login";
+import ForgotPassword from "./account/ForgotPassword";
+import Account from "./account/Account";
+import Themes from "./themes/Themes";
 
-/**
- * ROUTING GUIDE
- *
- * This app uses Hash Routing (#/) for client-side navigation.
- * Each route section wraps pages in a Layout component that provides:
- * - Site-specific navbar branding
- * - Site-specific CSS styling
- * - Site-specific navigation links
- *
- * STRUCTURE:
- * Route path="/brand" → Layout component (e.g., HiCafeLayout)
- *                    → Nested routes for brand pages
- *
- * The Layout component handles styling via useStylesheet() hook,
- * which dynamically loads CSS for that brand.
- */
+import mainSite from "./brands/main/site";
+import Home from "./brands/main/Home";
+import Brands from "./brands/main/Brands";
+import Blog from "./brands/main/Blog";
 
-// ============ LAYOUT COMPONENTS ============
-// Each layout wraps a brand's pages and applies site-specific styling
-import RootLayout from './layouts/RootLayout';
-import HiCafeLayout from './layouts/HiCafeLayout';
-import WorstEasternLayout from './layouts/WorstEasternLayout';
-import HiOSMobileLayout from './layouts/HiOSMobileLayout';
-import HiTechLayout from './layouts/HiTechLayout';
-import MyladLayout from './layouts/MyladLayout';
+import hiosmobile from "./brands/hiosmobile/site";
+import HiOSMobileHome from "./brands/hiosmobile/Home";
+import Install from "./brands/hiosmobile/Install";
+import WhatsNew from "./brands/hiosmobile/WhatsNew";
+import HiMaterial from "./brands/hiosmobile/HiMaterial";
 
-// ============ PAGE COMPONENTS ============
-// Naming convention: [BrandName][PageName]
-// All pages for a brand are exported from their Pages.jsx file
-//
-// To add a new page:
-// 1. Create it in src/pages/[BrandName]/PageName.jsx
-// 2. Export it from pages/[BrandName]/Pages.jsx
-// 3. Import it here
-// 4. Add a route in the appropriate section below
-// 5. Add a nav link in the corresponding Layout file
+import hicafe from "./brands/hicafe/site";
+import HiCafeHome from "./brands/hicafe/Home";
+import Menu from "./brands/hicafe/Menu";
+import Barista from "./brands/hicafe/Barista";
+import Chef from "./brands/hicafe/Chef";
+import ReviewsPage from "./brands/hicafe/ReviewsPage";
+import Contact from "./brands/hicafe/Contact";
 
-// Root (Main HiEnterprises Site)
-import { Home, Blog, Brands } from './pages/Root/Pages';
+import webandb from "./brands/webandb/site";
+import WebandbHome from "./brands/webandb/Home";
+import Rooms from "./brands/webandb/Rooms";
+import Staying from "./brands/webandb/Staying";
+import Reserve from "./brands/webandb/Reserve";
+import OldApp from "./brands/webandb/OldApp";
 
-// HiCafe Restaurant
-import { HiCafeHome, Barista, HiCafeReviews, HiCafeContactUs, HiCafeChef, HiCafeMenu } from './pages/HiCafe/Pages';
+import cafefiesta from "./brands/cafefiesta/site";
+import CafeFiestaHome from "./brands/cafefiesta/Home";
+import hyped from "./brands/hyped/site";
+import HypedHome from "./brands/hyped/Home";
+import hicard from "./brands/hicard/site";
+import HiCardHome from "./brands/hicard/Home";
+import nuggetdev from "./brands/nuggetdev/site";
+import NuggetdevHome from "./brands/nuggetdev/Home";
 
-// Harmony Mobile App
+import hitech from "./brands/hitech/site";
+import HiTechHome from "./brands/hitech/Home";
+import Phones from "./brands/hitech/Phones";
+import ComingSoon from "./brands/hitech/ComingSoon";
 
-// WorstEastern / weB&B Hotel
-import { WorstEasternHome, WorstEasternRooms, WorstEasternHowToGetThere, WorstEasternHowToReserve, WorstEasternHiOSMobileApp } from './pages/WorstEastern/Pages';
+import MyladSite from "./brands/mylad/MyladSite";
+import * as Mylad from "./brands/mylad/Pages";
+import * as Checkout from "./brands/mylad/Checkout";
+import SnakeGame from "./brands/mylad/SnakeGame";
 
-// HiOSMobile App
-import { HiOSMobileHome, HiOSMobileDownload, HiOSMobileLite, HiOSMobileHiMaterial, HiOSMobileChangelogArchive } from './pages/HiOSMobile/Pages';
+// Addresses from before, and where they go now, so old links still work
+const oldAddresses = {
+  "/harmony": "/hiosmobile",
+  "/harmony/himaterial": "/hiosmobile/himaterial",
+  "/hiosmobile/lite": "/hiosmobile/download",
+  "/hiosmobile/changelog-archive": "/hiosmobile/whats-new",
 
-// HiTech Electronics
-import {
-  HiTechHome, HiTechPhones, HiTechTablets, HiTechConsoles, HiTechComputers, HiTechTelevisions,
-  HiTechBuyX, HiTechPurchase, HiTechConfirmPurchase, HiTechThanksPurchase
-} from './pages/HiTech/Pages';
+  // HiTech uses MyLad's checkout
+  "/hitech/buynow/buyx": "/mylad/buynow",
+  "/hitech/buynow/purchase": "/mylad/purchase",
+  "/hitech/buynow/confirmPurchase": "/mylad/confirm",
+  "/hitech/buynow/thanksPurchase": "/mylad/thanks",
 
-// MyLad Retro Tech
-import {
-  MyladHome, MyladMyPhones, MyladRanges, MyladMyPhoneDetail, MyladMyPhoneEDetail,
-  MyladMyTvRanges, MyladMyTendoRanges, MyladAbout,
-  MyladBuyX, MyladPurchase, MyladConfirm, MyladThanks, MyladSnakeGame
-} from './pages/Mylad/Pages';
+  "/mylad/myphone": "/mylad/myphone-detail",
+  "/mylad/myphone_e": "/mylad/myphone-e",
+  "/mylad/buyx": "/mylad/buynow",
+  "/mylad/confirmPurchase": "/mylad/confirm",
+  "/mylad/thanksPurchase": "/mylad/thanks",
+  "/mylad/newsnakegame": "/mylad/snakegame",
+  "/mylad/purchase.html": "/mylad/purchase",
+  "/mylad/snakegame.html": "/mylad/snakegame",
+};
 
-// Other Brands (landing pages only)
-import { CafefiestaHome } from './pages/Cafefiesta/Pages';
-import { HicardHome } from './pages/Hicard/Pages';
-import { HypedHome } from './pages/Hyped/Pages';
-import { NuggetdevHome } from './pages/Nuggetdev/Pages';
+// Old links such as /hiosmobile/home go to /hiosmobile
+const BrandHome = () => <Navigate to={`/${useParams().brand}`} replace />;
 
 export default function App() {
   return (
-    <Router>
-      <Routes>
-        {/* ========================================
-            ROOT LEVEL - MAIN HIENTERPRISES SITE
-            ======================================== */}
-        <Route path="/" element={<RootLayout />}>
-          <Route index element={<Home />} />
-          <Route path="blog" element={<Blog />} />
-          <Route path="brands" element={<Brands />} />
-          <Route path="cafefiesta" element={<CafefiestaHome />} />
-          <Route path="hicard" element={<HicardHome />} />
-          <Route path="hyped" element={<HypedHome />} />
-        </Route>
+    <AuthProvider>
+      <ThemeProvider>
+        <HashRouter>
+          <Routes>
+            <Route element={<Site site={mainSite} />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/brands" element={<Brands />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/login" element={<Login key="login" />} />
+              <Route path="/signup" element={<Login key="signup" startTab="signup" />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/account" element={<Account />} />
+              <Route path="/themes" element={<Themes />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
 
-        {/* ========================================
-            HICAFE - Restaurant Brand
-            Route: /#/hicafe
-            CSS: /assets/css/hicafe.css (loaded automatically)
-            To add a page: Add component in pages/HiCafe/, import here, add route
-            ======================================== */}
-        <Route path="/hicafe" element={<HiCafeLayout />}>
-          <Route index element={<HiCafeHome />} />
-          <Route path="barista" element={<Barista />} />
-          <Route path="reviews" element={<HiCafeReviews />} />
-          <Route path="contact-us" element={<HiCafeContactUs />} />
-          <Route path="chef" element={<HiCafeChef />} />
-          <Route path="menu" element={<HiCafeMenu />} />
-        </Route>
+            <Route path="/hiosmobile" element={<Site site={hiosmobile} />}>
+              <Route index element={<HiOSMobileHome />} />
+              <Route path="download" element={<Install />} />
+              <Route path="whats-new" element={<WhatsNew />} />
+              <Route path="himaterial" element={<HiMaterial />} />
+            </Route>
 
-        {/* ========================================
-            WORSTEASTERN - weB&B Hotel
-            Route: /#/worsteastern
-            CSS: /assets/css/worsteastern.css
-            ======================================== */}
-        <Route path="/worsteastern" element={<WorstEasternLayout />}>
-          <Route index element={<WorstEasternHome />} />
-          <Route path="rooms" element={<WorstEasternRooms />} />
-          <Route path="howtogetthere" element={<WorstEasternHowToGetThere />} />
-          <Route path="how-to-reserve-room" element={<WorstEasternHowToReserve />} />
-          <Route path="hios-mobile-app" element={<WorstEasternHiOSMobileApp />} />
-        </Route>
+            <Route path="/hicafe" element={<Site site={hicafe} />}>
+              <Route index element={<HiCafeHome />} />
+              <Route path="menu" element={<Menu />} />
+              <Route path="barista" element={<Barista />} />
+              <Route path="chef" element={<Chef />} />
+              <Route path="reviews" element={<ReviewsPage />} />
+              <Route path="contact-us" element={<Contact />} />
+            </Route>
 
-        {/* ========================================
-            HIOSMOBILE - Legacy Mobile App
-            Route: /#/hiosmobile
-            CSS: /assets/css/hiosmobile.css
-            ======================================== */}
-        <Route path="/hiosmobile" element={<HiOSMobileLayout />}>
-          <Route index element={<HiOSMobileHome />} />
-          <Route path="download" element={<HiOSMobileDownload />} />
-          <Route path="lite" element={<HiOSMobileLite />} />
-          <Route path="himaterial" element={<HiOSMobileHiMaterial />} />
-          <Route path="changelog-archive" element={<HiOSMobileChangelogArchive />} />
-        </Route>
+            <Route path="/worsteastern" element={<Site site={webandb} />}>
+              <Route index element={<WebandbHome />} />
+              <Route path="rooms" element={<Rooms />} />
+              <Route path="howtogetthere" element={<Staying />} />
+              <Route path="how-to-reserve-room" element={<Reserve />} />
+              <Route path="hios-mobile-app" element={<OldApp />} />
+            </Route>
 
-        {/* ========================================
-            HITECH - Electronics Retailer
-            Route: /#/hitech
-            CSS: /assets/css/hitech.css
-            NOTE: Includes multi-step checkout flow
-            ======================================== */}
-        <Route path="/hitech" element={<HiTechLayout />}>
-          <Route index element={<HiTechHome />} />
-          <Route path="phones" element={<HiTechPhones />} />
-          <Route path="tablets" element={<HiTechTablets />} />
-          <Route path="consoles" element={<HiTechConsoles />} />
-          <Route path="computers" element={<HiTechComputers />} />
-          <Route path="televisions" element={<HiTechTelevisions />} />
+            {/* Brands with one page */}
+            <Route element={<Site site={cafefiesta} />}>
+              <Route path="/cafefiesta" element={<CafeFiestaHome />} />
+            </Route>
+            <Route element={<Site site={hyped} />}>
+              <Route path="/hyped" element={<HypedHome />} />
+            </Route>
+            <Route element={<Site site={hicard} />}>
+              <Route path="/hicard" element={<HiCardHome />} />
+            </Route>
+            <Route element={<Site site={nuggetdev} />}>
+              <Route path="/nuggetdev" element={<NuggetdevHome />} />
+            </Route>
 
-          {/* Checkout Flow - supports both new and legacy URL patterns */}
-          <Route path="buynow/buyx" element={<HiTechBuyX />} />
-          <Route path="buynow/buyx.html" element={<HiTechBuyX />} />
-          <Route path="buynow/purchase" element={<HiTechPurchase />} />
-          <Route path="buynow/purchase.html" element={<HiTechPurchase />} />
-          <Route path="buynow/confirmPurchase" element={<HiTechConfirmPurchase />} />
-          <Route path="buynow/confirmPurchase.html" element={<HiTechConfirmPurchase />} />
-          <Route path="buynow/thanksPurchase" element={<HiTechThanksPurchase />} />
-          <Route path="buynow/thanksPurchase.html" element={<HiTechThanksPurchase />} />
-        </Route>
+            <Route path="/hitech" element={<Site site={hitech} />}>
+              <Route index element={<HiTechHome />} />
+              <Route path="phones" element={<Phones />} />
+              <Route path="tablets" element={<ComingSoon category="tablets" />} />
+              <Route path="consoles" element={<ComingSoon category="consoles" />} />
+              <Route path="computers" element={<ComingSoon category="computers" />} />
+              <Route path="televisions" element={<ComingSoon category="televisions" />} />
+            </Route>
 
-        {/* ========================================
-            MYLAD - Retro Tech Brand
-            Route: /#/mylad
-            CSS: /mylad/css/style.css
-            NOTE: Includes interactive snake game and multi-step checkout
-            ======================================== */}
-        <Route path="/mylad" element={<MyladLayout />}>
-          <Route index element={<MyladHome />} />
-          <Route path="myphones" element={<MyladMyPhones />} />
-          <Route path="mylad-ranges" element={<MyladRanges />} />
+            <Route path="/mylad" element={<MyladSite />}>
+              <Route index element={<Mylad.Home />} />
+              <Route path="myphones" element={<Mylad.Range range="myphones" />} />
+              <Route path="mylad-ranges" element={<Mylad.Range range="mylads" />} />
+              <Route path="mytv-ranges" element={<Mylad.Range range="mytv" />} />
+              <Route path="mytendo-ranges" element={<Mylad.Range range="mytendo" />} />
+              <Route path="myphone-detail" element={<Mylad.Product product="myphone" />} />
+              <Route path="myphone-e" element={<Mylad.Product product="myphoneE" />} />
+              <Route path="about" element={<Mylad.About />} />
+              <Route path="buynow" element={<Checkout.Redirect />} />
+              <Route path="purchase" element={<Checkout.Purchase />} />
+              <Route path="confirm" element={<Checkout.Confirm />} />
+              <Route path="thanks" element={<Checkout.Thanks />} />
+              <Route path="snakegame" element={<SnakeGame />} />
+            </Route>
 
-          {/* Product Detail Pages - supports multiple URL patterns for compatibility */}
-          <Route path="myphone" element={<MyladMyPhoneDetail />} />
-          <Route path="myphone.html" element={<MyladMyPhoneDetail />} />
-          <Route path="myphone-detail" element={<MyladMyPhoneDetail />} />
-          <Route path="myphone_e" element={<MyladMyPhoneEDetail />} />
-          <Route path="myphone_e.html" element={<MyladMyPhoneEDetail />} />
-          <Route path="myphone-e" element={<MyladMyPhoneEDetail />} />
-
-          <Route path="mytv-ranges" element={<MyladMyTvRanges />} />
-          <Route path="mytendo-ranges" element={<MyladMyTendoRanges />} />
-          <Route path="about" element={<MyladAbout />} />
-
-          {/* Checkout Flow */}
-          <Route path="buynow" element={<MyladBuyX />} />
-          <Route path="buyx" element={<MyladBuyX />} />
-          <Route path="buyx.html" element={<MyladBuyX />} />
-          <Route path="purchase" element={<MyladPurchase />} />
-          <Route path="purchase.html" element={<MyladPurchase />} />
-          <Route path="confirm" element={<MyladConfirm />} />
-          <Route path="confirmPurchase.html" element={<MyladConfirm />} />
-          <Route path="thanks" element={<MyladThanks />} />
-          <Route path="thanksPurchase.html" element={<MyladThanks />} />
-
-          {/* Interactive Game */}
-          <Route path="snakegame" element={<MyladSnakeGame />} />
-          <Route path="snakegame.html" element={<MyladSnakeGame />} />
-          <Route path="newsnakegame.html" element={<MyladSnakeGame />} />
-        </Route>
-
-        {/* ========================================
-            NUGGETDEV - Development Studio
-            Route: /#/nuggetdev
-            NOTE: Renders directly without layout wrapper (custom styling)
-            ======================================== */}
-        <Route path="/nuggetdev" element={<NuggetdevHome />} />
-      </Routes>
-    </Router>
+            <Route path="/:brand/home" element={<BrandHome />} />
+            {Object.entries(oldAddresses).map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
+            {/* The same old addresses ending in .html */}
+            {Object.entries(oldAddresses).map(([from, to]) => (
+              <Route key={from} path={`${from}.html`} element={<Navigate to={to} replace />} />
+            ))}
+          </Routes>
+        </HashRouter>
+      </ThemeProvider>
+    </AuthProvider>
   );
 }

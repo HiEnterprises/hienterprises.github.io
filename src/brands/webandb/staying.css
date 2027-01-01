@@ -1,0 +1,7 @@
+/* The two map pictures, with the arrow between them */
+.directions {
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(40px, 120px) minmax(0, 240px);
+    align-items: center;
+    gap: var(--gap-inside);
+}

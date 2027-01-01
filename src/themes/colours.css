@@ -1,0 +1,473 @@
+/* The colours that go with each wallpaper, copied from HiOSMobile's style.css.
+   Wallpapers not listed here use the standard blue in himaterial.css. */
+
+.hm.dobrota {
+    --primary: #006edf;
+    --onPrimary: #ffffff;
+    --primaryContainer: #c8e1ff;
+    --onPrimaryContainer: #002250;
+    --secondary: #285994;
+    --secondaryContainer: #cfe4ff;
+    --tertiary: #7d42b5;
+    --tertiaryContainer: #f2daff;
+    --onTertiaryContainer: #2d004d;
+    --background: #f7f9ff;
+    --onBackground: #181c20;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #72777e;
+}
+
+.hm.spain {
+    --primary: #1063e0;
+    --onPrimary: #ffffff;
+    --primaryContainer: #d4e3ff;
+    --onPrimaryContainer: #001c3e;
+    --secondary: #3c5faa;
+    --secondaryContainer: #d9e2ff;
+    --tertiary: #8b3fae;
+    --tertiaryContainer: #fbd7ff;
+    --onTertiaryContainer: #35004e;
+    --background: #f9f9ff;
+    --onBackground: #191c20;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #74777f;
+}
+
+.hm.almeria {
+    --primary: #0052ff;
+    --onPrimary: #ffffff;
+    --primaryContainer: #cfe0ff;
+    --onPrimaryContainer: #0038b8;
+    --secondary: #3b5ba9;
+    --secondaryContainer: #d9e2ff;
+    --tertiary: #a66a1a;
+    --tertiaryContainer: #ffdcbe;
+    --onTertiaryContainer: #693c00;
+    --background: #f8f9ff;
+    --onBackground: #171b23;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #717786;
+}
+
+.hm.france {
+    --primary: #0066cc;
+    --onPrimary: #ffffff;
+    --primaryContainer: #cce5ff;
+    --onPrimaryContainer: #002047;
+    --secondary: #3560a8;
+    --secondaryContainer: #d6e3ff;
+    --tertiary: #8a3eb9;
+    --tertiaryContainer: #f8d7ff;
+    --onTertiaryContainer: #31004e;
+    --background: #f8f9ff;
+    --onBackground: #191c20;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #73777f;
+}
+
+.hm.turkey {
+    --primary: #6c8a00;
+    --onPrimary: #ffffff;
+    --primaryContainer: #d5efa1;
+    --onPrimaryContainer: #202b00;
+    --secondary: #58633e;
+    --secondaryContainer: #dcebb9;
+    --tertiary: #008775;
+    --tertiaryContainer: #9ffaf0;
+    --onTertiaryContainer: #00201d;
+    --background: #fcfaed;
+    --onBackground: #1b1c15;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #77786a;
+}
+
+.hm.morocco {
+    --primary: #d76900;
+    --onPrimary: #ffffff;
+    --primaryContainer: #ffdcc3;
+    --onPrimaryContainer: #4b2100;
+    --secondary: #a55f28;
+    --secondaryContainer: #ffe0cd;
+    --tertiary: #828c1e;
+    --tertiaryContainer: #e8f296;
+    --onTertiaryContainer: #282d00;
+    --background: #fff8f5;
+    --onBackground: #221a14;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #847469;
+}
+
+.hm.clouds {
+    --primary: #145fd7;
+    --onPrimary: #ffffff;
+    --primaryContainer: #cde1ff;
+    --onPrimaryContainer: #001c4b;
+    --secondary: #325aa0;
+    --secondaryContainer: #d2e6ff;
+    --tertiary: #873c96;
+    --tertiaryContainer: #f7d4ff;
+    --onTertiaryContainer: #2d0037;
+    --background: #f9f9ff;
+    --onBackground: #1a1c20;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #74777f;
+}
+
+.hm.london {
+    --primary: #0087b9;
+    --onPrimary: #ffffff;
+    --primaryContainer: #b4ebff;
+    --onPrimaryContainer: #002a3c;
+    --secondary: #2d6987;
+    --secondaryContainer: #c8ebff;
+    --tertiary: #6e64c8;
+    --tertiaryContainer: #e1dcff;
+    --onTertiaryContainer: #190f50;
+    --background: #f5fafd;
+    --onBackground: #171c1f;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #70787c;
+}
+
+.hm.yorkshire {
+    --primary: #6c8a14;
+    --onPrimary: #ffffff;
+    --primaryContainer: #d2f085;
+    --onPrimaryContainer: #1e2b00;
+    --secondary: #586c32;
+    --secondaryContainer: #dcf2ab;
+    --tertiary: #008878;
+    --tertiaryContainer: #9ffceb;
+    --onTertiaryContainer: #00201c;
+    --background: #fafaee;
+    --onBackground: #1b1c15;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #76786b;
+}
+
+.hm.scotland {
+    --primary: #1562ff;
+    --onPrimary: #ffffff;
+    --primaryContainer: #d4e1ff;
+    --onPrimaryContainer: #001a45;
+    --secondary: #3b5fa9;
+    --secondaryContainer: #d8e2ff;
+    --tertiary: #9c3fc2;
+    --tertiaryContainer: #fcd7ff;
+    --onTertiaryContainer: #3a0052;
+    --background: #f9f9ff;
+    --onBackground: #1a1b20;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #74777f;
+}
+
+.hm.generic-green {
+    --primary: #3f6836;
+    --onPrimary: #ffffff;
+    --primaryContainer: #c0efb0;
+    --onPrimaryContainer: #285021;
+    --secondary: #53634e;
+    --secondaryContainer: #d7e8cd;
+    --tertiary: #386569;
+    --tertiaryContainer: #bcebef;
+    --onTertiaryContainer: #1e4d51;
+    --background: #f8fbf1;
+    --onBackground: #191d17;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #73796e;
+}
+
+.hm.generic-cyan {
+    --primary: #00687a;
+    --onPrimary: #ffffff;
+    --primaryContainer: #adedff;
+    --onPrimaryContainer: #001f25;
+    --secondary: #4b6269;
+    --secondaryContainer: #cee7ef;
+    --tertiary: #575c7e;
+    --tertiaryContainer: #dfe0ff;
+    --onTertiaryContainer: #131937;
+    --background: #fbfcfe;
+    --onBackground: #191c1d;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #410002;
+    --outline: #70787c;
+}
+
+.hm.generic-orange {
+    --primary: #815512;
+    --onPrimary: #ffffff;
+    --primaryContainer: #ffddb7;
+    --onPrimaryContainer: #653e00;
+    --secondary: #705b41;
+    --secondaryContainer: #fcdebc;
+    --tertiary: #53643e;
+    --tertiaryContainer: #d6e9b9;
+    --onTertiaryContainer: #3c4c28;
+    --background: #fff8f4;
+    --onBackground: #211a13;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #827568;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .hm.dobrota {
+        --primary: #4da3ff;
+        --onPrimary: #002e6b;
+        --primaryContainer: #004494;
+        --onPrimaryContainer: #c8e1ff;
+        --secondary: #90b8ff;
+        --secondaryContainer: #12407c;
+        --tertiary: #d8b2ff;
+        --tertiaryContainer: #61189c;
+        --onTertiaryContainer: #f2daff;
+        --background: #101418;
+        --onBackground: #e0e2e8;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8c9198;
+    }
+
+    .hm.spain {
+        --primary: #75a4ff;
+        --onPrimary: #003173;
+        --primaryContainer: #0049ad;
+        --onPrimaryContainer: #d4e3ff;
+        --secondary: #adc6ff;
+        --secondaryContainer: #21448f;
+        --tertiary: #eca2ff;
+        --tertiaryContainer: #711993;
+        --onTertiaryContainer: #fbd7ff;
+        --background: #111318;
+        --onBackground: #e1e2e9;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8d9199;
+    }
+
+    .hm.almeria {
+        --primary: #82b1ff;
+        --onPrimary: #002987;
+        --primaryContainer: #0043d6;
+        --onPrimaryContainer: #dce8ff;
+        --secondary: #b1c5ff;
+        --secondaryContainer: #21428f;
+        --tertiary: #ffb870;
+        --tertiaryContainer: #693c00;
+        --onTertiaryContainer: #ffdcbe;
+        --background: #0e131d;
+        --onBackground: #dfe2ee;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8b91a0;
+    }
+
+    .hm.france {
+        --primary: #66b3ff;
+        --onPrimary: #003266;
+        --primaryContainer: #004d99;
+        --onPrimaryContainer: #cce5ff;
+        --secondary: #a4c5ff;
+        --secondaryContainer: #1a458c;
+        --tertiary: #eca0ff;
+        --tertiaryContainer: #6d179b;
+        --onTertiaryContainer: #f8d7ff;
+        --background: #111418;
+        --onBackground: #e1e2e8;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8d9199;
+    }
+
+    .hm.turkey {
+        --primary: #b5d848;
+        --onPrimary: #354800;
+        --primaryContainer: #4f6800;
+        --onPrimaryContainer: #d5efa1;
+        --secondary: #bfcfa0;
+        --secondaryContainer: #404c28;
+        --tertiary: #5fdcd0;
+        --tertiaryContainer: #005047;
+        --onTertiaryContainer: #9ffaf0;
+        --background: #13140d;
+        --onBackground: #e4e3d6;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #919283;
+    }
+
+    .hm.morocco {
+        --primary: #ff984b;
+        --onPrimary: #411900;
+        --primaryContainer: #7d3700;
+        --onPrimaryContainer: #ffdcc3;
+        --secondary: #f5a064;
+        --secondaryContainer: #6e370a;
+        --tertiary: #becd46;
+        --tertiaryContainer: #4b5500;
+        --onTertiaryContainer: #e8f296;
+        --background: #19120c;
+        --onBackground: #efdfd6;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #9e8d82;
+    }
+
+    .hm.clouds {
+        --primary: #6ea5ff;
+        --onPrimary: #002d73;
+        --primaryContainer: #0046aa;
+        --onPrimaryContainer: #cde1ff;
+        --secondary: #8cb4ff;
+        --secondaryContainer: #19468c;
+        --tertiary: #dc8cf5;
+        --tertiaryContainer: #641478;
+        --onTertiaryContainer: #f7d4ff;
+        --background: #111318;
+        --onBackground: #e2e2e9;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8e9099;
+    }
+
+    .hm.london {
+        --primary: #55c8f5;
+        --onPrimary: #00324b;
+        --primaryContainer: #005f82;
+        --onPrimaryContainer: #b4ebff;
+        --secondary: #73bee6;
+        --secondaryContainer: #145573;
+        --tertiary: #b4aaff;
+        --tertiaryContainer: #41378c;
+        --onTertiaryContainer: #e1dcff;
+        --background: #0f1416;
+        --onBackground: #dee3e6;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8a9296;
+    }
+
+    .hm.yorkshire {
+        --primary: #b5e042;
+        --onPrimary: #344c00;
+        --primaryContainer: #506d00;
+        --onPrimaryContainer: #d2f085;
+        --secondary: #bfc98a;
+        --secondaryContainer: #42501c;
+        --tertiary: #5aeade;
+        --tertiaryContainer: #005147;
+        --onTertiaryContainer: #9ffceb;
+        --background: #12140d;
+        --onBackground: #e3e3d7;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #909284;
+    }
+
+    .hm.scotland {
+        --primary: #75a4ff;
+        --onPrimary: #003073;
+        --primaryContainer: #0047ad;
+        --onPrimaryContainer: #d4e1ff;
+        --secondary: #adc6ff;
+        --secondaryContainer: #21448f;
+        --tertiary: #f2a2ff;
+        --tertiaryContainer: #78179e;
+        --onTertiaryContainer: #fcd7ff;
+        --background: #111318;
+        --onBackground: #e2e2e9;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8e9099;
+    }
+
+    .hm.generic-green {
+        --primary: #a4d396;
+        --onPrimary: #10380c;
+        --primaryContainer: #285021;
+        --onPrimaryContainer: #c0efb0;
+        --secondary: #bbcbb2;
+        --secondaryContainer: #3c4b37;
+        --tertiary: #a0cfd2;
+        --tertiaryContainer: #1e4d51;
+        --onTertiaryContainer: #bcebef;
+        --background: #11140f;
+        --onBackground: #e1e4da;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8d9387;
+    }
+
+    .hm.generic-cyan {
+        --primary: #55d6f3;
+        --onPrimary: #003640;
+        --primaryContainer: #004e5c;
+        --onPrimaryContainer: #adedff;
+        --secondary: #b2cad2;
+        --secondaryContainer: #344a51;
+        --tertiary: #c0c4eb;
+        --tertiaryContainer: #3f4565;
+        --onTertiaryContainer: #dfe0ff;
+        --background: #191c1d;
+        --onBackground: #e1e3e4;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #899296;
+    }
+
+    .hm.generic-orange {
+        --primary: #f7bb70;
+        --onPrimary: #462a00;
+        --primaryContainer: #653e00;
+        --onPrimaryContainer: #ffddb7;
+        --secondary: #dfc2a2;
+        --secondaryContainer: #57432b;
+        --tertiary: #bacd9f;
+        --tertiaryContainer: #3c4c28;
+        --onTertiaryContainer: #d6e9b9;
+        --background: #18120c;
+        --onBackground: #eee0d4;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #9e8d82;
+    }
+}

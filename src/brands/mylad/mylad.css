@@ -1,0 +1,168 @@
+/* MyLad's website is ugly on purpose. Please keep it that way */
+.mylad {
+    min-height: 100vh;
+    background: yellow;
+    color: red;
+    font-family: "Century Gothic", "Times New Roman", serif;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.mylad.is-dark {
+    background: #00008b;
+    color: #ffffff;
+}
+
+.mylad main {
+    padding: 20px;
+}
+
+.mylad nav {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+    border-bottom: 3px dashed #333333;
+    background: inherit;
+}
+
+.mylad nav img {
+    height: 36px;
+}
+
+.mylad nav a:not(:has(img)),
+.mylad button,
+.mylad .button {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 2px outset #cccccc;
+    background: #dddddd;
+    color: #000000;
+    font-family: inherit;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mylad img,
+.mylad canvas {
+    max-width: 90%;
+    height: auto;
+}
+
+.mylad h1 {
+    font-size: clamp(26px, 6vw, 40px);
+    text-decoration: underline;
+}
+
+.mylad h2 {
+    text-decoration: underline;
+}
+
+.mylad .price {
+    color: #0f9d58;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.mylad .office {
+    width: 50%;
+    border: 2px solid black;
+}
+
+.mylad .box {
+    display: inline-block;
+    margin: 30px 0;
+    padding: 20px;
+    border: 3px dashed #333333;
+}
+
+.mylad iframe {
+    width: min(90%, 620px);
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.mylad form {
+    display: inline-block;
+    max-width: 100%;
+    padding: 20px;
+    border: 1px solid #cccccc;
+    text-align: left;
+}
+
+.mylad label {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.mylad input,
+.mylad textarea {
+    max-width: 100%;
+    font-size: 16px;
+}
+
+.mylad footer {
+    padding: 20px;
+    border-top: 1px solid #cccccc;
+    font-size: 14px;
+}
+
+/* === SNAKE GAME === */
+.mylad .snake {
+    position: relative;
+    width: min(100%, 410px);
+    margin: 0 auto;
+    border: 5px solid #333333;
+    touch-action: none;
+}
+
+.mylad .snake canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.mylad .snake-over {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.85);
+    color: red;
+    font-size: 32px;
+}
+
+.mylad .snake-score {
+    display: flex;
+    justify-content: space-between;
+    max-width: 410px;
+    margin: 0 auto;
+    padding: 10px 0;
+    font-weight: bold;
+}
+
+.mylad .snake-arrows {
+    display: grid;
+    grid-template-columns: repeat(3, 56px);
+    justify-content: center;
+    gap: 4px;
+    margin: 16px 0;
+}
+
+.mylad .snake-arrows button {
+    min-height: 48px;
+}
+
+.mylad .snake-arrows button:first-child {
+    grid-column: 2;
+}
+
+.mylad .snake-arrows button:nth-child(2) {
+    grid-column: 1;
+}

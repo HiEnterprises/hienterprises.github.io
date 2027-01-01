@@ -1,0 +1,761 @@
+/* HiMaterial 9 for the website. Colours and sizes match the HiOSMobile app. */
+
+/* === COLOURS AND SIZES === */
+/* The standard blue. Each wallpaper's own colours are in src/themes/colours.css */
+.hm {
+    --primary: #0061a6;
+    --onPrimary: #ffffff;
+    --primaryContainer: #d2e4ff;
+    --onPrimaryContainer: #001c37;
+    --secondary: #535f70;
+    --secondaryContainer: #d7e3f8;
+    --tertiary: #6c5778;
+    --tertiaryContainer: #f3daff;
+    --onTertiaryContainer: #251431;
+    --background: #fdfcff;
+    --onBackground: #1a1c1e;
+    --error: #ba1a1a;
+    --errorContainer: #ffdad6;
+    --onErrorContainer: #93000a;
+    --outline: #73777f;
+
+    --page: #ffffff; /* behind everything, when the wallpaper is off */
+    --glass: #ffffff;
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --glass-shine: rgba(255, 255, 255, 0.14);
+    --solid: #f4f6fa; /* panels, when glass is off */
+    --solid-border: rgba(0, 0, 0, 0.18);
+
+    --text-note: 0.9rem; /* captions */
+    --text-body: 1rem; /* sentences */
+    --text-control: 1.4rem; /* buttons and links in lists */
+    --text-heading: 2rem; /* headings inside a page */
+    --text-page: clamp(2.1rem, 10.5vw, 4rem); /* page titles */
+
+    --gap: 4px; /* between panels, tiles and list rows */
+    --gap-inside: 16px; /* between the things in a panel */
+    --pad: clamp(16px, 3vw, 28px); /* inside panels */
+    --ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    .hm {
+        --primary: #a0c9ff;
+        --onPrimary: #00325a;
+        --primaryContainer: #253141;
+        --onPrimaryContainer: #d2e4ff;
+        --secondary: #bbc7db;
+        --secondaryContainer: #3c4858;
+        --tertiary: #d7bde4;
+        --tertiaryContainer: #533f5f;
+        --onTertiaryContainer: #f3daff;
+        --background: #1a1c1e;
+        --onBackground: #e3e2e6;
+        --error: #ffb4ab;
+        --errorContainer: #93000a;
+        --onErrorContainer: #ffdad6;
+        --outline: #8d9199;
+
+        --page: #000000;
+        --glass: #171717;
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-shine: rgba(255, 255, 255, 0.04);
+        --solid: #1b1f27;
+        --solid-border: rgba(255, 255, 255, 0.16);
+        color-scheme: dark;
+    }
+}
+
+/* Glass tinted with the theme's colours */
+.hm.glass-subtle {
+    --glass: color-mix(in srgb, var(--primaryContainer) 42%, var(--background));
+    --glass-border: color-mix(in srgb, var(--primary) 34%, transparent);
+}
+
+.hm.glass-bold {
+    --glass: color-mix(in srgb, var(--primary) 30%, #ffffff);
+    --glass-border: color-mix(in srgb, var(--primary) 70%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+    .hm.glass-bold {
+        --glass: color-mix(in srgb, var(--primary) 42%, #000000);
+    }
+}
+
+/* High contrast. Written twice so it beats every theme's colours */
+.hm.hm.high-contrast {
+    --primary: #0000ee;
+    --onPrimary: #ffffff;
+    --primaryContainer: #ffffff;
+    --onPrimaryContainer: #000000;
+    --secondary: #000000;
+    --secondaryContainer: #eeeeee;
+    --tertiary: #000000;
+    --tertiaryContainer: #dddddd;
+    --onTertiaryContainer: #000000;
+    --background: #ffffff;
+    --onBackground: #000000;
+    --outline: #000000;
+    --solid: #ffffff;
+    --solid-border: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+    .hm.hm.high-contrast {
+        --primary: #ffff00;
+        --onPrimary: #000000;
+        --primaryContainer: #000000;
+        --onPrimaryContainer: #ffffff;
+        --secondary: #ffffff;
+        --secondaryContainer: #111111;
+        --tertiary: #ffffff;
+        --tertiaryContainer: #222222;
+        --onTertiaryContainer: #ffffff;
+        --background: #000000;
+        --onBackground: #ffffff;
+        --outline: #ffffff;
+        --solid: #000000;
+        --solid-border: #ffffff;
+    }
+}
+
+/* === PAGE === */
+.hm,
+.hm * {
+    box-sizing: border-box;
+}
+
+.hm {
+    position: relative;
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--onBackground);
+    font-family: "Noto Sans Variable", sans-serif;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+}
+
+.hm-wallpaper {
+    position: fixed;
+    inset: 0;
+    background: var(--background) center / cover no-repeat;
+    filter: saturate(110%) brightness(0.92);
+}
+
+.hm-content {
+    position: relative;
+    display: grid;
+    gap: var(--gap);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+.hm-page,
+.hm-column {
+    display: grid;
+    align-content: start;
+    gap: var(--gap);
+    min-width: 0;
+}
+
+.hm-page {
+    animation: hm-arrive 0.4s var(--ease);
+}
+
+@keyframes hm-arrive {
+    from {
+        transform: translateY(24px);
+    }
+}
+
+/* === TEXT === */
+.hm h1,
+.hm h2,
+.hm h3 {
+    margin: 0;
+    font-weight: 250;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
+    overflow-wrap: anywhere;
+}
+
+.hm h1 {
+    font-size: var(--text-page);
+    font-weight: 200;
+}
+
+.hm h2 {
+    color: var(--primary);
+    font-size: var(--text-heading);
+}
+
+.hm h3 {
+    font-size: var(--text-control);
+}
+
+.hm p {
+    max-width: 65ch;
+    margin: 0;
+}
+
+.hm a {
+    color: var(--primary);
+}
+
+.hm img {
+    display: block;
+    max-width: 100%;
+}
+
+.hm :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.hm-icon {
+    display: inline-flex;
+    flex: none;
+    width: 28px;
+    height: 28px;
+}
+
+.hm-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+/* === PANELS === */
+/* Panels check their own width, so what's inside fits when they're side by side */
+.hm-panel {
+    position: relative;
+    container-type: inline-size;
+    display: grid;
+    align-content: start;
+    gap: var(--gap-inside);
+    min-width: 0;
+    padding: var(--pad);
+    border: 1px solid var(--solid-border);
+    background: var(--solid);
+}
+
+.glass-on .hm-panel {
+    border: 0.5px solid var(--glass-border);
+    background:
+        linear-gradient(var(--glass-shine), transparent),
+        color-mix(in srgb, var(--glass) var(--glass-alpha), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+}
+
+/* The frosted grain */
+.glass-grain .hm-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.glass-off main > header {
+    border-left: 6px solid var(--primary);
+    background: var(--primaryContainer);
+    color: var(--onPrimaryContainer);
+}
+
+.high-contrast :is(.hm-panel, .hm-tile, .hm-row, .hm-card, .hm-review, .hm-jumps button, .hm-info, .hm-action, .hm-field) {
+    border: 2px solid var(--outline);
+}
+
+.hm.glass-bold h2 {
+    color: var(--onBackground);
+}
+
+.hm.high-contrast :is(.hm-bar-links a, .hm-tabs button) {
+    opacity: 1;
+}
+
+.high-contrast .hm-tabs [aria-selected="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* Panels side by side, or one above the other on a phone */
+.hm-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+}
+
+@media (min-width: 760px) {
+    .hm-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* === TOP BAR === */
+/* Stays at the top as the page scrolls */
+.hm-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    max-height: 100vh; /* scrolls if the open phone menu is taller than the screen */
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px var(--pad);
+}
+
+.hm-bar-logo img {
+    width: auto;
+    max-width: clamp(56px, 22vw, 136px);
+    height: 44px;
+    object-fit: contain;
+}
+
+/* The icon buttons, kept to the right */
+.hm-bar-icons {
+    display: flex;
+    margin: 0 -8px 0 auto;
+}
+
+.hm-bar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit !important;
+    cursor: pointer;
+}
+
+.hm-bar-button.active {
+    color: var(--primary) !important;
+}
+
+.hm-bar-back {
+    margin: 0 -12px 0 -8px;
+}
+
+.hm-bar-links {
+    display: none;
+    order: 1;
+    flex-basis: 100%;
+}
+
+.hm-bar-links.is-open {
+    display: grid;
+}
+
+.hm-bar-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: inherit;
+    font-size: var(--text-control);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    text-transform: lowercase;
+    opacity: 0.7;
+}
+
+.hm-bar-links a:hover,
+.hm-bar-links a.active {
+    opacity: 1;
+}
+
+.hm-bar-links a.active {
+    color: var(--primary);
+}
+
+/* The links fit in the bar on a computer. Phones and tablets use the menu button */
+@media (min-width: 960px) {
+    .hm-bar {
+        column-gap: 24px;
+    }
+
+    .hm-bar-menu {
+        display: none;
+    }
+
+    .hm-bar-links {
+        order: 0;
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        gap: 0 24px;
+    }
+
+    .hm-bar-links .hm-icon {
+        display: none;
+    }
+}
+
+/* === TILES === */
+/* The first tile is double size */
+.hm-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.hm-tile:first-child {
+    grid-area: span 2 / span 2;
+}
+
+@container (min-width: 540px) {
+    .hm-tiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 900px) {
+    .hm-tiles {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+}
+
+.hm-tile,
+.hm-row,
+.hm-button {
+    text-decoration: none;
+    text-transform: lowercase;
+    letter-spacing: -0.02em;
+    transition:
+        transform 0.12s var(--ease),
+        background-color 0.2s ease;
+}
+
+.hm-tile:active,
+.hm-row:active,
+.hm-button:active {
+    transform: perspective(400px) scale(0.97) rotateX(3deg);
+}
+
+.hm-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: color-mix(in srgb, var(--secondaryContainer) 70%, transparent);
+    color: inherit !important;
+}
+
+.hm-tile img {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.hm-tile:first-child img {
+    aspect-ratio: auto;
+    height: 0;
+    min-height: 100px;
+}
+
+.hm-tile span {
+    padding: 8px 10px;
+    font-size: var(--text-note);
+    white-space: nowrap;
+}
+
+.hm-tile:hover,
+.hm-row:hover {
+    background: color-mix(in srgb, var(--primary) 25%, var(--secondaryContainer));
+}
+
+/* === LIST ROWS === */
+.hm-rows {
+    display: grid;
+    gap: var(--gap);
+}
+
+@container (min-width: 800px) {
+    .hm-rows {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.hm-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px 12px 12px;
+    background: color-mix(in srgb, var(--secondaryContainer) 70%, transparent);
+    color: inherit !important;
+}
+
+.hm-row img {
+    flex: none;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+@container (min-width: 440px) {
+    .hm-row img {
+        width: 88px;
+        height: 88px;
+    }
+}
+
+.hm-row > .hm-icon:first-child {
+    width: 44px;
+    height: 44px;
+    margin: 8px;
+}
+
+.hm-row > span:not(.hm-icon) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hm-row strong {
+    display: block;
+    font-size: var(--text-control);
+    font-weight: 300;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.hm-row small {
+    display: block;
+    font-size: var(--text-note);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* === BUTTON === */
+.hm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 16px;
+    padding: 14px 20px;
+    background: var(--primary);
+    color: var(--onPrimary) !important;
+    font-size: var(--text-control);
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.hm-button:hover {
+    background: color-mix(in srgb, var(--primary) 85%, var(--onBackground));
+}
+
+/* === REVIEWS === */
+.hm-reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--gap);
+}
+
+.hm-review {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 20px;
+    border: 0.5px solid var(--tertiary);
+    background: color-mix(in srgb, var(--tertiaryContainer) 70%, transparent);
+    color: var(--onTertiaryContainer);
+}
+
+.hm-review blockquote {
+    margin: 0;
+}
+
+.hm-review figcaption {
+    font-size: var(--text-note);
+    opacity: 0.8;
+}
+
+.hm-stars {
+    letter-spacing: 3px;
+}
+
+.hm-stars span {
+    opacity: 0.3;
+}
+
+.hm-reply {
+    margin-top: auto !important;
+    padding-top: 10px;
+    border-top: 0.5px solid currentColor;
+}
+
+/* === CARDS === */
+.hm-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--gap);
+}
+
+.hm-card {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 16px;
+    background: color-mix(in srgb, var(--secondaryContainer) 70%, transparent);
+}
+
+.hm-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Phone screenshots: two to a row on a phone, and never cropped */
+.hm-cards.is-tall {
+    grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr));
+}
+
+.is-tall .hm-card {
+    padding: 10px;
+}
+
+.is-tall .hm-card img {
+    aspect-ratio: auto;
+    max-height: 480px;
+    object-fit: contain;
+}
+
+.is-tall .hm-card p {
+    font-size: var(--text-note);
+}
+
+.hm-cards.is-logos {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.is-logos .hm-card img {
+    height: 80px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: left;
+}
+
+/* === PICTURES AND VIDEOS === */
+.hm-banner {
+    width: 100%;
+    height: clamp(140px, 26vw, 300px);
+    object-fit: cover;
+}
+
+.hm-picture {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.hm-picture img {
+    max-height: 480px;
+}
+
+.hm-picture figcaption {
+    font-size: var(--text-note);
+}
+
+.hm-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+/* === STEPS, FACTS AND JUMP LINKS === */
+.hm-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 1.5em;
+}
+
+.hm-facts {
+    display: grid;
+    margin: 0;
+}
+
+.hm-facts div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 20px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--outline);
+}
+
+.hm-facts dt {
+    font-weight: 600;
+}
+
+.hm-facts dd {
+    margin: 0;
+}
+
+.hm-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.hm-jumps button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    background: color-mix(in srgb, var(--secondaryContainer) 70%, transparent);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.hm-jumps button:hover {
+    background: color-mix(in srgb, var(--primary) 25%, var(--secondaryContainer));
+}
+
+/* Leaves room for the top bar when a button scrolls to a panel */
+.hm-panel[id] {
+    scroll-margin-top: 84px;
+}
+
+/* === EMBEDDED PAGE === */
+.hm-embed {
+    width: 100%;
+    height: 75vh;
+    border: 0;
+    background: #ffffff;
+}
+
+/* === FOOTER === */
+.hm-footer {
+    padding: 14px var(--pad);
+    font-size: var(--text-note);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
