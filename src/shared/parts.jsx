@@ -58,7 +58,7 @@ export function Panel({ title, id, children }) {
 
 // Words with a picture beside them, or above them on a phone.
 // alt: what the picture shows    flip: puts the picture on the right
-export function Feature({ id, title, text, points, facts, image, alt, button, link, flip, children }) {
+export function Feature({ id, title, text, steps, points, facts, image, alt, button, link, flip, children }) {
   return (
     <section className="hm-panel" id={id}>
       <div className={`hm-feature ${flip ? "is-flipped" : ""}`}>
@@ -67,6 +67,7 @@ export function Feature({ id, title, text, points, facts, image, alt, button, li
           <h2>{title}</h2>
           <p>{text}</p>
           {facts && <Facts items={facts} />}
+          {steps && <Steps items={steps} />}
           {points && (
             <ul className="hm-points">
               {points.map((point) => (

@@ -625,6 +625,13 @@ body {
 }
 
 /* Phone screenshots: two to a row on a phone, and never cropped */
+/* Six make two full rows, rather than four and two */
+@container (min-width: 900px) {
+    .hm-cards:has(> :nth-child(6):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .hm-cards.is-tall {
     grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr));
 }

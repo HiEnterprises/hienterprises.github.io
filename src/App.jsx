@@ -37,12 +37,15 @@ import Staying from "./brands/webandb/Staying";
 import Reserve from "./brands/webandb/Reserve";
 import OldApp from "./brands/webandb/OldApp";
 
+import hirewards from "./brands/hirewards/site";
+import HiRewardsHome from "./brands/hirewards/Home";
+import Points from "./brands/hirewards/Points";
+import InTheApp from "./brands/hirewards/InTheApp";
+
 import cafefiesta from "./brands/cafefiesta/site";
 import CafeFiestaHome from "./brands/cafefiesta/Home";
 import hyped from "./brands/hyped/site";
 import HypedHome from "./brands/hyped/Home";
-import hicard from "./brands/hicard/site";
-import HiCardHome from "./brands/hicard/Home";
 import nuggetdev from "./brands/nuggetdev/site";
 import NuggetdevHome from "./brands/nuggetdev/Home";
 
@@ -58,6 +61,7 @@ import SnakeGame from "./brands/mylad/SnakeGame";
 
 // Addresses from before, and where they go now, so old links still work
 const oldAddresses = {
+  "/hicard": "/hirewards",
   "/harmony": "/hiosmobile",
   "/harmony/himaterial": "/hiosmobile/himaterial",
   "/hiosmobile/lite": "/hiosmobile/download",
@@ -126,15 +130,18 @@ export default function App() {
               <Route path="hios-mobile-app" element={<OldApp />} />
             </Route>
 
+            <Route path="/hirewards" element={<Site site={hirewards} />}>
+              <Route index element={<HiRewardsHome />} />
+              <Route path="points" element={<Points />} />
+              <Route path="app" element={<InTheApp />} />
+            </Route>
+
             {/* Brands with one page */}
             <Route element={<Site site={cafefiesta} />}>
               <Route path="/cafefiesta" element={<CafeFiestaHome />} />
             </Route>
             <Route element={<Site site={hyped} />}>
               <Route path="/hyped" element={<HypedHome />} />
-            </Route>
-            <Route element={<Site site={hicard} />}>
-              <Route path="/hicard" element={<HiCardHome />} />
             </Route>
             <Route element={<Site site={nuggetdev} />}>
               <Route path="/nuggetdev" element={<NuggetdevHome />} />

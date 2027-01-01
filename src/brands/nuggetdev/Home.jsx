@@ -1,8 +1,8 @@
-import { Cards, Page, Panel, Rows } from "../../shared/parts";
+import { Cards, Feature, Page, Panel, Rows } from "../../shared/parts";
 import { home } from "./text";
 
 export default function Home() {
-  const { about, active, discontinued } = home;
+  const { about, active, story, harmony, discontinued } = home;
 
   return (
     <Page title={home.title} intro={home.intro} image={home.image}>
@@ -12,6 +12,10 @@ export default function Home() {
       <Panel title={active.title}>
         <Rows items={active.items} />
       </Panel>
+      <Panel title={story.title}>
+        <Cards items={story.items} />
+      </Panel>
+      <Feature {...harmony} />
       <Panel title={discontinued.title}>
         <Cards logos items={discontinued.items} />
       </Panel>

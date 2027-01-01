@@ -1,7 +1,6 @@
 // To add an icon: pick one at fonts.google.com/icons, import it here like the
 // others, then add it to the list. Only the icons listed here are downloaded.
 import accessibility from "@material-symbols/svg-400/sharp/accessibility-fill.svg?raw";
-import account_balance from "@material-symbols/svg-400/sharp/account_balance-fill.svg?raw";
 import account_circle from "@material-symbols/svg-400/sharp/account_circle-fill.svg?raw";
 import android from "@material-symbols/svg-400/sharp/android-fill.svg?raw";
 import animation from "@material-symbols/svg-400/sharp/animation-fill.svg?raw";
@@ -26,7 +25,6 @@ import cloud_sync from "@material-symbols/svg-400/sharp/cloud_sync-fill.svg?raw"
 import coffee from "@material-symbols/svg-400/sharp/coffee-fill.svg?raw";
 import colors from "@material-symbols/svg-400/sharp/colors-fill.svg?raw";
 import contrast from "@material-symbols/svg-400/sharp/contrast-fill.svg?raw";
-import credit_card from "@material-symbols/svg-400/sharp/credit_card-fill.svg?raw";
 import dashboard from "@material-symbols/svg-400/sharp/dashboard-fill.svg?raw";
 import digital_wellbeing from "@material-symbols/svg-400/sharp/digital_wellbeing-fill.svg?raw";
 import download from "@material-symbols/svg-400/sharp/download-fill.svg?raw";
@@ -40,6 +38,7 @@ import home from "@material-symbols/svg-400/sharp/home-fill.svg?raw";
 import hotel from "@material-symbols/svg-400/sharp/hotel-fill.svg?raw";
 import how_to_reg from "@material-symbols/svg-400/sharp/how_to_reg-fill.svg?raw";
 import keyboard_arrow_down from "@material-symbols/svg-400/sharp/keyboard_arrow_down-fill.svg?raw";
+import local_activity from "@material-symbols/svg-400/sharp/local_activity-fill.svg?raw";
 import laptop_mac from "@material-symbols/svg-400/sharp/laptop_mac-fill.svg?raw";
 import local_fire_department from "@material-symbols/svg-400/sharp/local_fire_department-fill.svg?raw";
 import lock_person from "@material-symbols/svg-400/sharp/lock_person-fill.svg?raw";
@@ -58,11 +57,11 @@ import photo_camera from "@material-symbols/svg-400/sharp/photo_camera-fill.svg?
 import qr_code_2 from "@material-symbols/svg-400/sharp/qr_code_2-fill.svg?raw";
 import restaurant from "@material-symbols/svg-400/sharp/restaurant-fill.svg?raw";
 import reviews from "@material-symbols/svg-400/sharp/reviews-fill.svg?raw";
-import security from "@material-symbols/svg-400/sharp/security-fill.svg?raw";
 import send from "@material-symbols/svg-400/sharp/send-fill.svg?raw";
 import shield_with_heart from "@material-symbols/svg-400/sharp/shield_with_heart-fill.svg?raw";
 import sports_esports from "@material-symbols/svg-400/sharp/sports_esports-fill.svg?raw";
 import star from "@material-symbols/svg-400/sharp/star-fill.svg?raw";
+import stars from "@material-symbols/svg-400/sharp/stars-fill.svg?raw";
 import tablet from "@material-symbols/svg-400/sharp/tablet-fill.svg?raw";
 import tv from "@material-symbols/svg-400/sharp/tv-fill.svg?raw";
 import visibility from "@material-symbols/svg-400/sharp/visibility-fill.svg?raw";
@@ -72,7 +71,6 @@ import water_drop from "@material-symbols/svg-400/sharp/water_drop-fill.svg?raw"
 
 const icons = {
   accessibility,
-  account_balance,
   account_circle,
   android,
   animation,
@@ -97,7 +95,6 @@ const icons = {
   coffee,
   colors,
   contrast,
-  credit_card,
   dashboard,
   digital_wellbeing,
   download,
@@ -111,6 +108,7 @@ const icons = {
   hotel,
   how_to_reg,
   keyboard_arrow_down,
+  local_activity,
   laptop_mac,
   local_fire_department,
   lock_person,
@@ -129,11 +127,11 @@ const icons = {
   qr_code_2,
   restaurant,
   reviews,
-  security,
   send,
   shield_with_heart,
   sports_esports,
   star,
+  stars,
   tablet,
   tv,
   visibility,

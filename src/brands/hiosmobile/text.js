@@ -86,15 +86,21 @@ export const home = {
       },
       {
         name: "HiOSMobile for Android",
-        text: "The older app, written in Java. No longer updated.",
+        text: "Our first app, written in Java. Discontinued in May 2026.",
         icon: "android",
         link: "https://github.com/aarjay123/harmony",
       },
       {
         name: "HiOSMobile Web",
-        text: "The older web version. No longer updated.",
+        text: "The older web version. Discontinued in May 2026.",
         image: "/assets/pics/hiosmobile/web-logo.png",
         link: "https://github.com/thehighlandcafe/hiosmobileweb",
+      },
+      {
+        name: "Harmony",
+        text: "Our Flutter app. Discontinued in April 2026.",
+        image: "/assets/pics/nuggetdev/harmony.png",
+        link: "https://github.com/thehighlandcafe/harmony",
       },
       {
         name: "HiOSCore",
@@ -175,6 +181,8 @@ export const features = {
       points: ["You can also swap points for an offer, then show it when you visit."],
       image: screen("9-5"),
       alt: "The rewards page, with a points balance and member pass",
+      button: "More about HiRewards",
+      link: "/hirewards",
     },
     {
       id: "member-pass",

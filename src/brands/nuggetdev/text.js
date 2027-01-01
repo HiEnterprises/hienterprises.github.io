@@ -10,7 +10,7 @@ export const home = {
 
   about: {
     title: "By The Highland Cafe™",
-    text: "We are a brand, by The Highland Cafe™️ Enterprises, that prides itself in providing brilliant experiences across many devices.",
+    text: "We are a brand, by The Highland Cafe™ Enterprises, that prides itself in providing brilliant experiences across many devices.",
   },
 
   active: {
@@ -31,18 +31,49 @@ export const home = {
     ],
   },
 
+  story: {
+    title: "The story of HiOSMobile",
+    items: [
+      { name: "December 2021", text: "We start making HiOSMobile, an Android app written in Java." },
+      { name: "May 2024", text: "It's rewritten, with navigation along the bottom instead of a side drawer." },
+      { name: "May 2025", text: "We start making Harmony, a new app built in Flutter." },
+      { name: "March 2026", text: "We start on today's HiOSMobile, completely overhauled in React." },
+      { name: "April 2026", text: "Harmony is discontinued." },
+      { name: "May 2026", text: "The Java app and HiOSMobileWeb are discontinued." },
+    ],
+  },
+
+  harmony: {
+    title: "Harmony",
+    text: "Our app built in Flutter, for food, stays and HiRewards. We don't update it any more, but you can still open it and look around.",
+    facts: [
+      ["Started", "May 2025"],
+      ["Discontinued", "April 2026"],
+      ["Replaced by", "HiOSMobile"],
+    ],
+    image: "/assets/pics/nuggetdev/harmony-app.avif",
+    alt: "Harmony on a computer",
+    button: "Open Harmony",
+    link: "https://thehighlandcafe.github.io/harmony/",
+  },
+
   discontinued: {
     title: "Discontinued Projects",
     items: [
       {
         name: "HiOSMobile for Android",
-        text: "Discontinued May 2025",
+        text: "Discontinued May 2026",
         image: logo("logos/logo_new"),
       },
       {
         name: "HiOSMobileWeb",
-        text: "Discontinued May 2025",
+        text: "Discontinued May 2026",
         image: "/assets/pics/hiosmobile/web-logo.png",
+      },
+      {
+        name: "Harmony",
+        text: "Discontinued April 2026",
+        image: "/assets/pics/nuggetdev/harmony.png",
       },
       {
         name: "HiOSDesktop",

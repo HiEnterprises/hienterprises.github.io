@@ -36,13 +36,7 @@ export const brandGroups = [
         name: "HiRewards",
         text: "This is our amazing rewards programme!",
         image: "/assets/pics/brands/rewards.png",
-        link: "https://sites.google.com/view/hirewards",
-      },
-      {
-        name: "HiCard",
-        text: "This is our amazing rewards programme and card!",
-        image: "/assets/pics/brands/rewards.png",
-        link: "/hicard",
+        link: "/hirewards",
       },
       {
         name: "Highland Cola™",
