@@ -27,6 +27,21 @@ export const versions = [
       "HiMaterial 9 is a new look for the whole app, with live tiles on the home page that open into their pages.",
       "It has square corners, thinner headings, and the same text and icon sizes on every page. This website uses it too.",
     ],
+    pictures: [
+      { image: pic("9-1"), name: "Home page with live tiles" },
+      { image: pic("9-2"), name: "New weather page" },
+      { image: pic("9-3"), name: "Eat page" },
+      { image: pic("9-4"), name: "HiCafe™ menu" },
+      { image: pic("9-5"), name: "Rewards page" },
+      { image: pic("9-6"), name: "Full-screen member pass" },
+      { image: pic("9-7"), name: "Profile page" },
+      { image: pic("9-8"), name: "Ease of access settings" },
+      { image: pic("9-9"), name: "New help centre" },
+    ],
+    wide: {
+      image: pic("9-wide"),
+      caption: "The home page on a wide screen, such as a tablet or desktop.",
+    },
   },
   {
     number: "8",
