@@ -32,6 +32,17 @@ export const versions = [
     number: "8",
     text: [
       "HiMaterial 8 made all the colour schemes more vibrant. It also came with a new Themes page, a new help centre, and a floating button for customising the home page.",
+      "Headings became lowercase and lighter. The buttons in the bottom bar were joined together, with your profile picture beside them.",
+    ],
+    pictures: [
+      { image: pic("8-1"), name: "Home page" },
+      { image: pic("8-2"), name: "Weather popup" },
+      { image: pic("8-3"), name: "Eat page" },
+      { image: pic("8-4"), name: "Booking a room" },
+      { image: pic("8-5"), name: "Rewards page" },
+      { image: pic("8-6"), name: "Profile page" },
+      { image: pic("8-7"), name: "New Themes page" },
+      { image: pic("8-8"), name: "New help centre" },
     ],
   },
   {
