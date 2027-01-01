@@ -1,6 +1,6 @@
-// The same choices as Themes and Ease of access in HiOSMobile's settings
+// The same choices as Themes in HiOSMobile's settings
 import { useState } from "react";
-import { Columns, Panel } from "../shared/parts";
+import { Button, Columns, Panel } from "../shared/parts";
 import { ActionButton, Dropdown, Info, Slider, Switch, Tabs } from "../shared/controls";
 import { useTheme } from "./ThemeContext";
 import { basicColours, flowers, landscapes } from "./themeList";
@@ -55,10 +55,10 @@ function Pick() {
 
   return (
     <>
-      {theme.highContrastEnabled && (
+      {theme.access.highContrast && (
         <Panel>
           <Info icon="contrast" title="the high-contrast UI is on.">
-            it hides wallpapers and colours. you can turn it off under advanced.
+            it hides wallpapers and colours. you can turn it off in ease of access.
           </Info>
         </Panel>
       )}
@@ -91,23 +91,11 @@ function Pick() {
 
 function Advanced() {
   const theme = useTheme();
-  const { backgroundEnabled, acrylicEnabled, highContrastEnabled, changeTheme } = theme;
+  const { backgroundEnabled, acrylicEnabled, changeTheme } = theme;
+  const { highContrast } = theme.access;
 
-  const wallpaperOff = !backgroundEnabled || highContrastEnabled;
+  const wallpaperOff = !backgroundEnabled || highContrast;
   const basicOn = !backgroundEnabled || !theme.autoColor;
-
-  // Remembers the wallpaper and glass, to put them back afterwards
-  const changeContrast = (on) => {
-    if (on) {
-      localStorage.setItem("hiosBackupBackground", backgroundEnabled);
-      localStorage.setItem("hiosBackupAcrylic", acrylicEnabled);
-    }
-    changeTheme({
-      highContrastEnabled: on,
-      backgroundEnabled: !on && localStorage.getItem("hiosBackupBackground") !== "false",
-      acrylicEnabled: !on && localStorage.getItem("hiosBackupAcrylic") !== "false",
-    });
-  };
 
   return (
     <Columns>
@@ -193,7 +181,7 @@ function Advanced() {
                 value={theme.genericColor}
                 onChange={(value) => changeTheme({ genericColor: value, autoColor: false })}
                 options={basicColours}
-                disabled={highContrastEnabled}
+                disabled={highContrast}
               />
             )}
             <Info icon="colors" title="turn off dynamic wallpaper colours.">
@@ -203,18 +191,9 @@ function Advanced() {
           </div>
         </Panel>
 
-        <Panel title="vision">
-          <div className="hm-stack">
-            <Switch
-              label="High-contrast UI"
-              checked={highContrastEnabled}
-              onChange={changeContrast}
-            />
-            <Info icon="contrast" title="Increase legibility across HiEnterprises™.">
-              This overrides theme colours with high-contrast alternatives and disables
-              effects like Glass, and also adds thicker borders to elements.
-            </Info>
-          </div>
+        <Panel title="ease of access">
+          <p>Text size, bold text, high contrast and movement have their own page.</p>
+          <Button to="/ease-of-access">Ease of access</Button>
         </Panel>
       </div>
     </Columns>

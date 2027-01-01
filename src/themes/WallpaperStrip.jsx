@@ -1,5 +1,6 @@
 // A row of wallpapers to scroll through and pick from
 import { useEffect, useRef, useState } from "react";
+import { reducedMotion } from "../motion/reducedMotion";
 import { Panel } from "../shared/parts";
 import Icon from "../shared/Icon";
 import { useTheme } from "./ThemeContext";
@@ -11,7 +12,7 @@ export default function WallpaperStrip({ title, wallpapers }) {
   const strip = useRef(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: false });
 
-  const wallpapersOn = theme.backgroundEnabled && !theme.highContrastEnabled;
+  const wallpapersOn = theme.backgroundEnabled && !theme.access.highContrast;
 
   const updateArrows = () => {
     const { scrollLeft, scrollWidth, clientWidth } = strip.current;
@@ -31,7 +32,7 @@ export default function WallpaperStrip({ title, wallpapers }) {
   const scroll = (direction) =>
     strip.current.scrollBy({
       left: direction * Math.max(220, strip.current.clientWidth * 0.75),
-      behavior: "smooth",
+      behavior: reducedMotion() ? "auto" : "smooth",
     });
 
   const pick = (value) =>

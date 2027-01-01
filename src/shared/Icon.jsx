@@ -1,14 +1,17 @@
 // To add an icon: pick one at fonts.google.com/icons, import it here like the
 // others, then add it to the list. Only the icons listed here are downloaded.
+import accessibility from "@material-symbols/svg-400/sharp/accessibility-fill.svg?raw";
 import account_balance from "@material-symbols/svg-400/sharp/account_balance-fill.svg?raw";
 import account_circle from "@material-symbols/svg-400/sharp/account_circle-fill.svg?raw";
 import android from "@material-symbols/svg-400/sharp/android-fill.svg?raw";
+import animation from "@material-symbols/svg-400/sharp/animation-fill.svg?raw";
 import apps from "@material-symbols/svg-400/sharp/apps-fill.svg?raw";
 import architecture from "@material-symbols/svg-400/sharp/architecture-fill.svg?raw";
 import arrow_back from "@material-symbols/svg-400/sharp/arrow_back-fill.svg?raw";
 import arrow_forward from "@material-symbols/svg-400/sharp/arrow_forward-fill.svg?raw";
 import article from "@material-symbols/svg-400/sharp/article-fill.svg?raw";
 import award_star from "@material-symbols/svg-400/sharp/award_star-fill.svg?raw";
+import badge from "@material-symbols/svg-400/sharp/badge-fill.svg?raw";
 import bed from "@material-symbols/svg-400/sharp/bed-fill.svg?raw";
 import blur_on from "@material-symbols/svg-400/sharp/blur_on-fill.svg?raw";
 import brightness_4 from "@material-symbols/svg-400/sharp/brightness_4-fill.svg?raw";
@@ -19,6 +22,7 @@ import chef_hat from "@material-symbols/svg-400/sharp/chef_hat-fill.svg?raw";
 import chevron_left from "@material-symbols/svg-400/sharp/chevron_left-fill.svg?raw";
 import chevron_right from "@material-symbols/svg-400/sharp/chevron_right-fill.svg?raw";
 import close from "@material-symbols/svg-400/sharp/close-fill.svg?raw";
+import cloud_sync from "@material-symbols/svg-400/sharp/cloud_sync-fill.svg?raw";
 import coffee from "@material-symbols/svg-400/sharp/coffee-fill.svg?raw";
 import colors from "@material-symbols/svg-400/sharp/colors-fill.svg?raw";
 import contrast from "@material-symbols/svg-400/sharp/contrast-fill.svg?raw";
@@ -48,6 +52,9 @@ import mobile from "@material-symbols/svg-400/sharp/mobile-fill.svg?raw";
 import open_in_full from "@material-symbols/svg-400/sharp/open_in_full-fill.svg?raw";
 import open_in_new from "@material-symbols/svg-400/sharp/open_in_new-fill.svg?raw";
 import palette from "@material-symbols/svg-400/sharp/palette-fill.svg?raw";
+import partly_cloudy_day from "@material-symbols/svg-400/sharp/partly_cloudy_day-fill.svg?raw";
+import password from "@material-symbols/svg-400/sharp/password-fill.svg?raw";
+import photo_camera from "@material-symbols/svg-400/sharp/photo_camera-fill.svg?raw";
 import qr_code_2 from "@material-symbols/svg-400/sharp/qr_code_2-fill.svg?raw";
 import restaurant from "@material-symbols/svg-400/sharp/restaurant-fill.svg?raw";
 import reviews from "@material-symbols/svg-400/sharp/reviews-fill.svg?raw";
@@ -60,18 +67,22 @@ import tablet from "@material-symbols/svg-400/sharp/tablet-fill.svg?raw";
 import tv from "@material-symbols/svg-400/sharp/tv-fill.svg?raw";
 import visibility from "@material-symbols/svg-400/sharp/visibility-fill.svg?raw";
 import visibility_off from "@material-symbols/svg-400/sharp/visibility_off-fill.svg?raw";
+import warning from "@material-symbols/svg-400/sharp/warning-fill.svg?raw";
 import water_drop from "@material-symbols/svg-400/sharp/water_drop-fill.svg?raw";
 
 const icons = {
+  accessibility,
   account_balance,
   account_circle,
   android,
+  animation,
   apps,
   architecture,
   arrow_back,
   arrow_forward,
   article,
   award_star,
+  badge,
   bed,
   blur_on,
   brightness_4,
@@ -82,6 +93,7 @@ const icons = {
   chevron_left,
   chevron_right,
   close,
+  cloud_sync,
   coffee,
   colors,
   contrast,
@@ -111,6 +123,9 @@ const icons = {
   open_in_full,
   open_in_new,
   palette,
+  partly_cloudy_day,
+  password,
+  photo_camera,
   qr_code_2,
   restaurant,
   reviews,
@@ -123,6 +138,7 @@ const icons = {
   tv,
   visibility,
   visibility_off,
+  warning,
   water_drop,
 };
 

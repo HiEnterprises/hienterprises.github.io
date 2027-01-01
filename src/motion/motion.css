@@ -1,0 +1,261 @@
+/* Everything that moves. The timings match HiOSMobile's */
+
+/* === PAGES === */
+/* Panels tumble in, one after another */
+.hm-page .hm-panel,
+main > header.hm-panel {
+    transform-origin: top center;
+    animation: hm-tumble 0.45s var(--ease) calc(var(--enter, 0.05s) + var(--enter-more, 0s)) backwards;
+}
+
+@keyframes hm-tumble {
+    from {
+        transform: perspective(800px) rotateX(-40deg) translateY(40px);
+        opacity: 0;
+    }
+}
+
+.hm-page > :nth-child(2) { --enter: 0.1s; }
+.hm-page > :nth-child(3) { --enter: 0.15s; }
+.hm-page > :nth-child(4) { --enter: 0.2s; }
+.hm-page > :nth-child(5) { --enter: 0.25s; }
+.hm-page > :nth-child(6) { --enter: 0.3s; }
+.hm-page > :nth-child(n + 7) { --enter: 0.35s; }
+
+.hm-columns > :nth-child(n + 2),
+.hm-column > :nth-child(n + 2) {
+    --enter-more: 0.05s;
+}
+
+/* The line under a title, and forms and messages as they open */
+.hm header > p,
+.hm-open,
+.hm-done,
+.hm-error,
+.hm-bar-links.is-open a {
+    animation: hm-rise 0.4s var(--ease) 0.05s backwards;
+}
+
+@keyframes hm-rise {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}
+
+/* === TABS === */
+/* Movement only: fading this would stop the glass blurring */
+main:has(> .is-next, > .is-previous) {
+    overflow-x: clip;
+}
+
+.hm-page.is-next {
+    animation: hm-next 0.3s var(--ease);
+}
+
+.hm-page.is-previous {
+    animation: hm-previous 0.3s var(--ease);
+}
+
+@keyframes hm-next {
+    from {
+        transform: translateX(60px);
+    }
+}
+
+@keyframes hm-previous {
+    from {
+        transform: translateX(-60px);
+    }
+}
+
+/* === PRESSING === */
+.hm :is(.hm-tile, .hm-row, .hm-button, .hm-action, .hm-jumps button, .hm-strip button, .hm-strip-top button, .hm-bar-links a, .hm-bar-button, .hm-dropdown) {
+    transition:
+        transform 0.12s var(--ease),
+        background-color 0.2s ease;
+}
+
+.hm :is(.hm-tile, .hm-button, .hm-jumps button, .hm-strip button, .hm-strip-top button, .hm-bar-links a, .hm-bar-button):active:not(:disabled) {
+    transform: perspective(400px) scale(0.96) rotateX(4deg);
+}
+
+/* Wide ones move less */
+.hm :is(.hm-row, .hm-action, .hm-dropdown):active:not(:disabled, :has(:disabled)) {
+    transform: perspective(400px) scale(0.98) rotateX(2deg);
+}
+
+/* === TILES THAT TURN OVER === */
+/* Two sides of a cube. The next one rolls up from underneath */
+.hm-tile {
+    position: relative;
+    overflow: hidden;
+    perspective: 900px;
+}
+
+.hm-face {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    transform-origin: bottom;
+    backface-visibility: hidden;
+    transition: transform 0.7s var(--ease);
+}
+
+.hm-face.is-back {
+    position: absolute;
+    inset: 0;
+    justify-content: space-between;
+    background: var(--primary);
+    color: var(--onPrimary);
+    transform: translateY(100%) rotateX(-90deg);
+    transform-origin: top;
+}
+
+.is-turned .hm-face {
+    transform: translateY(-100%) rotateX(90deg);
+}
+
+.is-turned .hm-face.is-back {
+    transform: none;
+}
+
+.hm-face p {
+    overflow: hidden;
+    padding: 10px 10px 0;
+    font-size: var(--text-note);
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.hm-tile:first-child .hm-face p {
+    font-size: var(--text-control);
+    font-weight: 300;
+}
+
+/* === A TILE GROWING INTO ITS PAGE === */
+.hm-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+}
+
+.hm-cover img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+}
+
+/* === THE HIGHLIGHT === */
+.hm-reveal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.hm-reveal-layer.is-on {
+    opacity: 1;
+    transition-duration: 0.1s;
+}
+
+.hm-reveal {
+    position: absolute;
+}
+
+/* The lit edge: a soft circle of light, cut down to a 2px border */
+.hm-reveal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: radial-gradient(
+        130px circle at var(--x) var(--y),
+        color-mix(in srgb, var(--onBackground) 85%, transparent),
+        transparent
+    );
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+}
+
+/* A fainter glow inside whatever is under the pointer */
+.hm-reveal.is-over::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        180px circle at var(--x) var(--y),
+        color-mix(in srgb, var(--onBackground) 14%, transparent),
+        transparent
+    );
+}
+
+.high-contrast .hm-reveal-layer {
+    display: none;
+}
+
+@media (forced-colors: active) {
+    .hm-reveal-layer {
+        display: none;
+    }
+}
+
+/* === LOADING === */
+/* Five squares that rush in, drift across the middle and rush out */
+.hm-progress {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+}
+
+.hm-progress span {
+    position: absolute;
+    left: -6px;
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    animation: hm-progress 3s infinite backwards;
+}
+
+.hm-progress span:nth-child(2) { animation-delay: 0.14s; }
+.hm-progress span:nth-child(3) { animation-delay: 0.28s; }
+.hm-progress span:nth-child(4) { animation-delay: 0.42s; }
+.hm-progress span:nth-child(5) { animation-delay: 0.56s; }
+
+@keyframes hm-progress {
+    0% { left: -6px; animation-timing-function: cubic-bezier(0.1, 0.8, 0.4, 1); }
+    30% { left: 40%; animation-timing-function: linear; }
+    50% { left: 60%; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.2); }
+    80%, 100% { left: 100%; }
+}
+
+/* === LESS MOVEMENT === */
+/* Chosen in Ease of access, or on the device */
+.hm.reduce-motion :is(*, *::before, *::after) {
+    animation: none !important;
+    transition: none !important;
+}
+
+.hm.reduce-motion .hm-progress {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm :is(*, *::before, *::after) {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .hm-progress {
+        display: none;
+    }
+}

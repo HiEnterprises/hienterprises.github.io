@@ -1,25 +1,25 @@
-import { Button, Cards, Columns, Page, Panel, Rows } from "../../shared/parts";
+import { Button, Cards, Feature, Page, Panel, Rows } from "../../shared/parts";
 import { home } from "./text";
 
 export default function Home() {
-  const { open, install, features, source } = home;
+  const { open, install, screens, features, latest, source } = home;
 
   return (
     <Page title={home.title} intro={home.intro}>
-      <Columns>
-        <Panel title={open.title}>
-          <p>{open.text}</p>
-          <Button to={open.link}>{open.button}</Button>
-        </Panel>
-        <Panel title={install.title}>
-          <p>{install.text}</p>
-          <Button to="/hiosmobile/download">{install.button}</Button>
-        </Panel>
-      </Columns>
+      <Feature {...open}>
+        <Button to="/hiosmobile/download">{install}</Button>
+      </Feature>
+
+      <Panel title={screens.title}>
+        <Cards tall items={screens.items} />
+      </Panel>
 
       <Panel title={features.title}>
         <Cards items={features.items} />
+        <Button to="/hiosmobile/features">{features.button}</Button>
       </Panel>
+
+      <Feature {...latest} flip />
 
       <Panel title={source.title}>
         <p>{source.text}</p>

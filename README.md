@@ -30,8 +30,9 @@ Log-in only works at addresses that are allowed in Google Cloud, in the website 
 | Page addresses | `src/App.jsx` |
 | Panels, buttons, cards and other parts | `src/shared/parts.jsx` |
 | The HiMaterial design | `src/shared/himaterial.css` |
-| Log-in and accounts | `src/account` |
-| Wallpapers and colours | `src/themes` |
+| Animations and the highlight | `src/motion` |
+| Log-in and account settings | `src/account` |
+| Wallpapers, colours and ease of access | `src/themes` |
 | Pictures | `public/assets/pics/<brand>` |
 
 `main` is the HiEnterprises™ site itself. weB&B is in `webandb`, but its addresses still start with `/worsteastern` so that old links work.

@@ -1,9 +1,10 @@
 // The pieces every page is built from. Their styles are in himaterial.css.
 import { useEffect } from "react";
 import { Link, useOutletContext } from "react-router-dom";
+import { reducedMotion } from "../motion/reducedMotion";
 import Icon from "./Icon";
 
-const isOtherSite = (to) => /^https?:/.test(to);
+export const isOtherSite = (to) => /^https?:/.test(to);
 
 // A link to a page here ("/hicafe") or to another website ("https://...")
 export function SmartLink({ to, children, ...rest }) {
@@ -55,6 +56,36 @@ export function Panel({ title, id, children }) {
   );
 }
 
+// Words with a picture beside them, or above them on a phone.
+// alt: what the picture shows    flip: puts the picture on the right
+export function Feature({ id, title, text, points, facts, image, alt, button, link, flip, children }) {
+  return (
+    <section className="hm-panel" id={id}>
+      <div className={`hm-feature ${flip ? "is-flipped" : ""}`}>
+        <img src={image} alt={alt} loading="lazy" />
+        <div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+          {facts && <Facts items={facts} />}
+          {points && (
+            <ul className="hm-points">
+              {points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          )}
+          {(button || children) && (
+            <div className="hm-buttons">
+              {button && <Button to={link}>{button}</Button>}
+              {children}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // One paragraph for each line in the list
 export const Text = ({ lines }) => lines.map((line) => <p key={line}>{line}</p>);
 
@@ -70,21 +101,7 @@ export function Button({ to, children }) {
   );
 }
 
-// Square picture tiles. Each item needs a name, image and link
-export function Tiles({ items }) {
-  return (
-    <div className="hm-tiles">
-      {items.map((item) => (
-        <SmartLink key={item.name} to={item.link} className="hm-tile">
-          <img src={item.image} alt="" loading="lazy" />
-          <span>{item.name}</span>
-        </SmartLink>
-      ))}
-    </div>
-  );
-}
-
-// The same items as a list, with room for their text.
+// A list of links, with room for their text. Each item needs a name and link.
 // An item can have an icon instead of an image
 export function Rows({ items }) {
   return (
@@ -183,7 +200,7 @@ export function JumpLinks({ items }) {
         <button
           key={item.id}
           type="button"
-          onClick={() => document.getElementById(item.id).scrollIntoView({ behavior: "smooth" })}
+          onClick={() => document.getElementById(item.id).scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" })}
         >
           {item.name}
         </button>

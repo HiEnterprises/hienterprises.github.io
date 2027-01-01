@@ -31,18 +31,27 @@ export function Info({ icon, title, children }) {
 // Each tab needs an id, label and description
 export function Tabs({ tabs, value, onChange, children }) {
   const buttons = useRef([]);
+  const [direction, setDirection] = useState("");
   const current = tabs.find((tab) => tab.id === value);
 
   useEffect(() => {
     document.title = `${current.label} - HiEnterprises™`;
   }, [current.label]);
 
+  // The new tab slides in from the side it's on
+  const change = (id) => {
+    if (id === value) return;
+    const place = (wanted) => tabs.findIndex((tab) => tab.id === wanted);
+    setDirection(place(id) > place(value) ? "is-next" : "is-previous");
+    onChange(id);
+  };
+
   const handleKeyDown = (e, index) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!step) return;
     e.preventDefault();
     const next = (index + step + tabs.length) % tabs.length;
-    onChange(tabs[next].id);
+    change(tabs[next].id);
     buttons.current[next].focus();
   };
 
@@ -60,16 +69,16 @@ export function Tabs({ tabs, value, onChange, children }) {
               role="tab"
               aria-selected={tab.id === value}
               tabIndex={tab.id === value ? 0 : -1}
-              onClick={() => onChange(tab.id)}
+              onClick={() => change(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <p>{current.description}</p>
+        <p key={value}>{current.description}</p>
       </header>
-      <div key={value} className="hm-page" role="tabpanel" aria-label={current.label}>
+      <div key={value} className={`hm-page ${direction}`} role="tabpanel" aria-label={current.label}>
         {children}
       </div>
     </main>
@@ -160,6 +169,15 @@ export function PasswordField({ label = "password", ...rest }) {
     </Field>
   );
 }
+
+// Squares that run across while something loads
+export const Progress = () => (
+  <div className="hm-progress" role="progressbar" aria-label="Loading">
+    {[1, 2, 3, 4, 5].map((dot) => (
+      <span key={dot} />
+    ))}
+  </div>
+);
 
 export const FormError = ({ children }) =>
   children ? (

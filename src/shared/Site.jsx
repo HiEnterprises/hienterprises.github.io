@@ -1,9 +1,12 @@
 // The frame around every page of a brand: theme, top bar and footer.
 // Each brand passes in its own details from its site.js file.
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import "./himaterial.css";
+import "../motion/motion.css";
+import Reveal from "../motion/Reveal";
 import Icon from "./Icon";
+import Avatar from "../account/Avatar";
 import { useAuth } from "../account/AuthContext";
 import { useTheme } from "../themes/ThemeContext";
 
@@ -63,7 +66,7 @@ export default function Site({ site }) {
               aria-label={accountLabel}
               title={accountLabel}
             >
-              <Icon name="account_circle" />
+              <Avatar />
             </NavLink>
             <button
               type="button"
@@ -77,7 +80,10 @@ export default function Site({ site }) {
           </div>
         </nav>
 
-        <Outlet context={site} />
+        {/* Keyed by address, so each page plays its entrance */}
+        <Fragment key={pathname}>
+          <Outlet context={site} />
+        </Fragment>
 
         <footer className="hm-panel hm-footer">
           <p>
@@ -86,6 +92,7 @@ export default function Site({ site }) {
           </p>
         </footer>
       </div>
+      <Reveal />
     </div>
   );
 }

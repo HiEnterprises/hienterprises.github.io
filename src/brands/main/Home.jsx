@@ -1,5 +1,6 @@
 import { allBrands } from "../brands";
-import { Button, Columns, Page, Panel, Reviews, Rows, Text, Tiles } from "../../shared/parts";
+import { Button, Columns, Page, Panel, Reviews, Rows, Text } from "../../shared/parts";
+import Tiles from "../../motion/Tiles";
 import { home } from "./text";
 
 export default function Home() {

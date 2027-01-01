@@ -7,6 +7,7 @@ import NotFound from "./shared/NotFound";
 import Login from "./account/Login";
 import ForgotPassword from "./account/ForgotPassword";
 import Account from "./account/Account";
+import EaseOfAccess from "./themes/EaseOfAccess";
 import Themes from "./themes/Themes";
 
 import mainSite from "./brands/main/site";
@@ -16,6 +17,7 @@ import Blog from "./brands/main/Blog";
 
 import hiosmobile from "./brands/hiosmobile/site";
 import HiOSMobileHome from "./brands/hiosmobile/Home";
+import Features from "./brands/hiosmobile/Features";
 import Install from "./brands/hiosmobile/Install";
 import WhatsNew from "./brands/hiosmobile/WhatsNew";
 import HiMaterial from "./brands/hiosmobile/HiMaterial";
@@ -95,11 +97,13 @@ export default function App() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/account" element={<Account />} />
               <Route path="/themes" element={<Themes />} />
+              <Route path="/ease-of-access" element={<EaseOfAccess />} />
               <Route path="*" element={<NotFound />} />
             </Route>
 
             <Route path="/hiosmobile" element={<Site site={hiosmobile} />}>
               <Route index element={<HiOSMobileHome />} />
+              <Route path="features" element={<Features />} />
               <Route path="download" element={<Install />} />
               <Route path="whats-new" element={<WhatsNew />} />
               <Route path="himaterial" element={<HiMaterial />} />

@@ -136,6 +136,7 @@
     font-size: var(--text-body);
     font-weight: 400;
     line-height: 1.6;
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -165,16 +166,6 @@ body {
     align-content: start;
     gap: var(--gap);
     min-width: 0;
-}
-
-.hm-page {
-    animation: hm-arrive 0.4s var(--ease);
-}
-
-@keyframes hm-arrive {
-    from {
-        transform: translateY(24px);
-    }
 }
 
 /* === TEXT === */
@@ -241,6 +232,7 @@ body {
     position: relative;
     container-type: inline-size;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--gap-inside);
     min-width: 0;
@@ -351,6 +343,17 @@ body {
     color: var(--primary) !important;
 }
 
+/* Their picture, once they've logged in */
+.hm-avatar {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+}
+
+.hm-bar-button.active .hm-avatar {
+    outline: 3px solid var(--primary);
+}
+
 .hm-bar-back {
     margin: 0 -12px 0 -8px;
 }
@@ -361,15 +364,18 @@ body {
     flex-basis: 100%;
 }
 
+/* The links' own padding sticks out, so their words line up with the logo */
 .hm-bar-links.is-open {
     display: grid;
+    margin: 0 -12px;
 }
 
 .hm-bar-links a {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 0;
+    min-height: 44px;
+    padding: 4px 12px;
     color: inherit;
     font-size: var(--text-control);
     font-weight: 300;
@@ -403,7 +409,7 @@ body {
         display: flex;
         flex: 1;
         flex-wrap: wrap;
-        gap: 0 24px;
+        margin: 0 -12px;
     }
 
     .hm-bar-links .hm-icon {
@@ -441,15 +447,6 @@ body {
     text-decoration: none;
     text-transform: lowercase;
     letter-spacing: -0.02em;
-    transition:
-        transform 0.12s var(--ease),
-        background-color 0.2s ease;
-}
-
-.hm-tile:active,
-.hm-row:active,
-.hm-button:active {
-    transform: perspective(400px) scale(0.97) rotateX(3deg);
 }
 
 .hm-tile {
@@ -632,7 +629,15 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr));
 }
 
+/* Keeps four pictures together, rather than three and one */
+@container (min-width: 560px) {
+    .hm-cards.is-tall:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 .is-tall .hm-card {
+    min-width: 0;
     padding: 10px;
 }
 
@@ -655,6 +660,55 @@ body {
     aspect-ratio: auto;
     object-fit: contain;
     object-position: left;
+}
+
+/* === WORDS BESIDE A PICTURE === */
+.hm-feature,
+.hm-feature > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--gap-inside);
+    min-width: 0;
+}
+
+.hm-feature > img {
+    justify-self: center;
+    max-height: 460px;
+}
+
+.hm-points {
+    display: grid;
+    gap: 8px;
+    max-width: 65ch;
+    margin: 0;
+    padding-left: 1.2em;
+}
+
+.hm-points li::marker {
+    color: var(--primary);
+}
+
+.hm-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+@container (min-width: 640px) {
+    .hm-feature {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: center;
+        gap: 32px;
+    }
+
+    .hm-feature.is-flipped {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .is-flipped > img {
+        order: 1;
+    }
 }
 
 /* === PICTURES AND VIDEOS === */
@@ -753,9 +807,11 @@ body {
     font-size: var(--text-note);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hm * {
-        animation: none !important;
-        transition: none !important;
-    }
+/* === EASE OF ACCESS === */
+.hm.bold-text * {
+    font-weight: 650 !important;
+}
+
+.hm.underline-links a {
+    text-decoration: underline !important;
 }
