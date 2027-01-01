@@ -15,6 +15,7 @@ export default function WallpaperStrip({ title, wallpapers }) {
   const wallpapersOn = theme.backgroundEnabled && !theme.access.highContrast;
 
   const updateArrows = () => {
+    if (!strip.current) return; // the page has just been left
     const { scrollLeft, scrollWidth, clientWidth } = strip.current;
     setCanScroll({
       left: scrollLeft > 4,
