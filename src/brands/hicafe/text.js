@@ -1,5 +1,6 @@
 // All the words on The Highland Cafe™ pages.
 // The staff's replies to the reviews are spelt badly on purpose
+import { appLinks } from "../hiosmobile/appLinks";
 
 export const reviews = {
   title: "Reviews",
@@ -83,7 +84,7 @@ export const home = {
       {
         name: "Order in the HiOSMobile app",
         image: "/assets/pics/brands/hiosmobile.png",
-        link: "/hiosmobile",
+        link: appLinks.menu,
       },
       {
         name: "Chef",
@@ -113,7 +114,8 @@ export const menu = {
   app: {
     title: "Order in the app",
     text: "You can also see the menu and order food in HiOSMobile.",
-    button: "Get HiOSMobile",
+    button: "Order food",
+    link: appLinks.menu,
   },
 };
 

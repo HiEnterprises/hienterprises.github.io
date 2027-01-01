@@ -18,7 +18,11 @@ export default function Features() {
       </Panel>
 
       {items.map((item, index) => (
-        <Feature key={item.id} {...item} flip={index % 2 === 1} />
+        <Feature key={item.id} {...item} flip={index % 2 === 1}>
+          {item.inApp.map(({ name, link }) => (
+            <Button key={name} to={link}>{name}</Button>
+          ))}
+        </Feature>
       ))}
 
       <Panel id="themes" title={themes.title}>

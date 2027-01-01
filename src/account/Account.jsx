@@ -8,6 +8,7 @@ import { useAuth } from "./AuthContext";
 import { DeleteForm, NameForm, PasswordForm } from "./AccountForms";
 import Avatar from "./Avatar";
 import PictureForm from "./PictureForm";
+import { appLinks } from "../brands/hiosmobile/appLinks";
 import VerifyEmail from "./VerifyEmail";
 
 const monthAndYear = (date) =>
@@ -127,7 +128,10 @@ export default function Account() {
 
           <Panel title="Points and bookings">
             <p>Your HiRewards points, member pass, orders and bookings are in HiOSMobile.</p>
-            <Button to="https://hiosmobile.github.io/app">Open HiOSMobile</Button>
+            <div className="hm-buttons">
+              <Button to={appLinks.rewards}>See your points</Button>
+              <Button to={appLinks.bookings}>See your bookings</Button>
+            </div>
           </Panel>
         </div>
       </Columns>

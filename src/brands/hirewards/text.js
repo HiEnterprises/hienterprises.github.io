@@ -1,7 +1,7 @@
 // All the words on the HiRewards pages.
 // The points and steps match HiOSMobile's help centre, in its articles.js file
+import { appLinks } from "../hiosmobile/appLinks";
 
-const rewardsInApp = "https://hiosmobile.github.io/app/#/hirewards";
 const screen = (name) => `/assets/pics/hiosmobile/himaterial/${name}.avif`;
 
 export const home = {
@@ -21,7 +21,7 @@ export const home = {
     image: screen("9-5"),
     alt: "The rewards page in HiOSMobile, with a points balance and member pass",
     button: "Open HiRewards",
-    link: rewardsInApp,
+    link: appLinks.rewards,
   },
   join: "Create a HiAccount",
 
@@ -117,7 +117,7 @@ export const points = {
     image: screen("9-6"),
     alt: "The member pass in HiOSMobile, full screen",
     button: "See the offers",
-    link: rewardsInApp,
+    link: appLinks.offers,
   },
 };
 
@@ -154,7 +154,7 @@ export const app = {
       image: screen("9-4"),
       alt: "The Highland Cafe™ menu in HiOSMobile",
       button: "Open the menu",
-      link: "https://hiosmobile.github.io/app/#/restaurant/hicafe",
+      link: appLinks.menu,
     },
     {
       id: "offers",
@@ -168,7 +168,7 @@ export const app = {
       image: screen("9-6"),
       alt: "The member pass, full screen",
       button: "See the offers",
-      link: rewardsInApp,
+      link: appLinks.offers,
     },
     {
       id: "home-page",

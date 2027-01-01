@@ -1,6 +1,6 @@
 // All the words on the HiOSMobile pages. HiMaterial's are in versions.js
+import { appLinks } from "./appLinks";
 
-const appLink = "https://hiosmobile.github.io/app";
 const screen = (name) => `/assets/pics/hiosmobile/himaterial/${name}.avif`;
 
 export const home = {
@@ -14,7 +14,7 @@ export const home = {
     image: screen("9-wide"),
     alt: "The HiOSMobile home page on a computer",
     button: "Open HiOSMobile",
-    link: appLink,
+    link: appLinks.home,
   },
   install: "How to install",
 
@@ -36,31 +36,37 @@ export const home = {
         icon: "restaurant",
         name: "Order food",
         text: "Order to your table at HiCafe™, visit CafeFiesta, and check in for Breakfast.",
+        link: appLinks.menu,
       },
       {
         icon: "calendar_month",
         name: "Book a table",
         text: "Pick a branch, a day and a time. We'll confirm by email.",
+        link: appLinks.bookTable,
       },
       {
         icon: "hotel",
         name: "Stay at weB&B",
         text: "Book a room, then check in and out from your phone.",
+        link: appLinks.bookRoom,
       },
       {
         icon: "award_star",
         name: "Use HiRewards",
         text: "Collect points, redeem offers, and show your member pass.",
+        link: appLinks.rewards,
       },
       {
         icon: "partly_cloudy_day",
         name: "Check the weather",
         text: "See the next 24 hours and the week ahead.",
+        link: appLinks.weather,
       },
       {
         icon: "palette",
         name: "Make it yours",
         text: "Arrange your home page with live tiles, and change the wallpaper and colours.",
+        link: appLinks.themes,
       },
     ],
   },
@@ -124,9 +130,10 @@ export const features = {
   intro: "Everything you can do in HiOSMobile.",
   jump: "Jump to",
   button: "Open HiOSMobile",
-  link: appLink,
+  link: appLinks.home,
 
   // points: a list of short facts    facts: pairs of words in two columns
+  // inApp: buttons that open that part of HiOSMobile
   items: [
     {
       id: "home-page",
@@ -139,6 +146,9 @@ export const features = {
       ],
       image: screen("9-1"),
       alt: "The home page with live tiles",
+      inApp: [
+        { name: "Open your home page", link: appLinks.home },
+      ],
     },
     {
       id: "eating",
@@ -153,6 +163,10 @@ export const features = {
       ],
       image: screen("9-4"),
       alt: "The HiCafe™ menu, with prices and buttons to add food",
+      inApp: [
+        { name: "Order food", link: appLinks.menu },
+        { name: "Book a table", link: appLinks.bookTable },
+      ],
     },
     {
       id: "staying",
@@ -166,6 +180,10 @@ export const features = {
       ],
       image: "/assets/pics/worsteastern/rooms/hotelroom.avif",
       alt: "A room at weB&B",
+      inApp: [
+        { name: "Book a room", link: appLinks.bookRoom },
+        { name: "Check in", link: appLinks.checkIn },
+      ],
       button: "See the rooms",
       link: "/worsteastern/rooms",
     },
@@ -181,6 +199,9 @@ export const features = {
       points: ["You can also swap points for an offer, then show it when you visit."],
       image: screen("9-5"),
       alt: "The rewards page, with a points balance and member pass",
+      inApp: [
+        { name: "Open HiRewards", link: appLinks.rewards },
+      ],
       button: "More about HiRewards",
       link: "/hirewards",
     },
@@ -195,6 +216,9 @@ export const features = {
       ],
       image: screen("9-6"),
       alt: "The member pass, full screen",
+      inApp: [
+        { name: "Show my pass", link: appLinks.memberPass },
+      ],
     },
     {
       id: "weather",
@@ -207,6 +231,9 @@ export const features = {
       ],
       image: screen("9-2"),
       alt: "The weather page",
+      inApp: [
+        { name: "See the weather", link: appLinks.weather },
+      ],
     },
     {
       id: "ease-of-access",
@@ -219,6 +246,9 @@ export const features = {
       ],
       image: screen("9-8"),
       alt: "The ease of access settings",
+      inApp: [
+        { name: "Open them in the app", link: appLinks.easeOfAccess },
+      ],
       button: "Try them here",
       link: "/ease-of-access",
     },
@@ -233,6 +263,10 @@ export const features = {
       ],
       image: screen("9-7"),
       alt: "The profile page",
+      inApp: [
+        { name: "Open your profile", link: appLinks.profile },
+        { name: "Choose what syncs", link: appLinks.sync },
+      ],
       button: "Your HiAccount",
       link: "/account",
     },
@@ -242,6 +276,9 @@ export const features = {
       text: "Short articles you can search, with buttons that take you to the right page.",
       image: screen("9-9"),
       alt: "The help centre",
+      inApp: [
+        { name: "Open help", link: appLinks.help },
+      ],
     },
   ],
 
@@ -263,7 +300,7 @@ export const install = {
     image: screen("9-wide"),
     alt: "HiOSMobile on a computer",
     button: "Open HiOSMobile",
-    link: appLink,
+    link: appLinks.home,
   },
 
   start: {
@@ -326,12 +363,16 @@ export const whatsNew = {
       ],
       image: screen("9-2"),
       alt: "The new weather page",
+      button: "See the weather",
+      link: appLinks.weather,
     },
     {
       title: "Easier to see and use",
       text: "Make text bigger or bolder, underline links, or turn down the movement.",
       image: screen("9-8"),
       alt: "The ease of access settings",
+      button: "Open ease of access",
+      link: appLinks.easeOfAccess,
     },
   ],
 

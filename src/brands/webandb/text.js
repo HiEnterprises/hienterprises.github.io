@@ -1,4 +1,5 @@
 // All the words on the weB&B pages
+import { appLinks } from "../hiosmobile/appLinks";
 
 const pic = (name) => `/assets/pics/worsteastern/${name}`;
 
@@ -117,8 +118,8 @@ export const reserve = {
   app: {
     title: "Book it in HiOSMobile",
     text: "To reserve a room, use the HiOSMobile app. It works on Android, iPhone, iPad and computers, and you can use it in your browser without installing it.",
-    button: "Open HiOSMobile",
-    link: "https://hiosmobile.github.io/app",
+    button: "Book a room",
+    link: appLinks.bookRoom,
   },
   install: {
     title: "Want to keep it?",

@@ -25,6 +25,7 @@ Log-in only works at addresses that are allowed in Google Cloud, in the website 
 | The words on a page | `src/brands/<brand>/text.js` |
 | A brand's top bar or logo | `src/brands/<brand>/site.js` |
 | The list of brands on the home page | `src/brands/brands.js` |
+| Links to pages inside HiOSMobile | `src/brands/hiosmobile/appLinks.js` |
 | The HiMaterial versions | `src/brands/hiosmobile/versions.js` |
 | The layout of a page | the `.jsx` files in `src/brands/<brand>` |
 | Page addresses | `src/App.jsx` |

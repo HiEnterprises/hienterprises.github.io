@@ -15,7 +15,7 @@ export default function Home() {
       </Panel>
 
       <Panel title={features.title}>
-        <Cards items={features.items} />
+        <Rows items={features.items} />
         <Button to="/hiosmobile/features">{features.button}</Button>
       </Panel>
 

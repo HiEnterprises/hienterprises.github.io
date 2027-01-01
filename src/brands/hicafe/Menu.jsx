@@ -10,7 +10,7 @@ export default function Menu() {
         </Panel>
         <Panel title={menu.app.title}>
           <p>{menu.app.text}</p>
-          <Button to="/hiosmobile">{menu.app.button}</Button>
+          <Button to={menu.app.link}>{menu.app.button}</Button>
         </Panel>
       </Columns>
     </Page>

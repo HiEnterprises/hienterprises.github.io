@@ -1,4 +1,5 @@
 // All the words on the CafeFiesta™ page
+import { appLinks } from "../hiosmobile/appLinks";
 
 export const home = {
   title: "CafeFiesta™",
@@ -17,9 +18,9 @@ export const home = {
       link: "/hicafe/menu",
     },
     {
-      name: "Get HiOSMobile",
+      name: "Order in the HiOSMobile app",
       image: "/assets/pics/brands/hiosmobile.png",
-      link: "/hiosmobile",
+      link: appLinks.cafefiesta,
     },
   ],
 
